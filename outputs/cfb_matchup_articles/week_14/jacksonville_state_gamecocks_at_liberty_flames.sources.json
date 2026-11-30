@@ -1,0 +1,28 @@
+{
+  "game": "Jacksonville State Gamecocks@Liberty Flames",
+  "season": 2026,
+  "week": 14,
+  "generated_at_utc": "2026-11-30T13:10:27.522913+00:00",
+  "model_prediction": -15.5,
+  "market_line": -13.5,
+  "best_line": -12.5,
+  "best_price": "-115",
+  "best_book": "theScore Bet",
+  "cover_probability": 0.53430714,
+  "edge": -0.0005765809302324953,
+  "bet_short": "Liberty",
+  "guide_enrichment": {
+    "enabled": false,
+    "narrative": "",
+    "matchup_to_watch": "",
+    "guide_status": [
+      "No guide found for Jacksonville State Gamecocks. Expected PDF: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2026/Jacksonville Stat.pdf",
+      "Found guide for Liberty Flames: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2026/Liberty.pdf",
+      "Guide processing failed for Liberty Flames: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    ],
+    "guide_extractions": [],
+    "matchup_angles": [],
+    "used_sources": [],
+    "model_context": {}
+  }
+}

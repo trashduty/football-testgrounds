@@ -1,0 +1,29 @@
+{
+  "game": "Texas Longhorns@Georgia Bulldogs",
+  "season": 2026,
+  "week": 14,
+  "generated_at_utc": "2026-11-30T13:10:44.140444+00:00",
+  "model_prediction": 9.5,
+  "market_line": 9.5,
+  "best_line": 9.5,
+  "best_price": "-103",
+  "best_book": "BetRivers",
+  "cover_probability": 0.5176822,
+  "edge": 0.01029303743842358,
+  "bet_short": "Texas",
+  "guide_enrichment": {
+    "enabled": false,
+    "narrative": "",
+    "matchup_to_watch": "",
+    "guide_status": [
+      "Found guide for Texas Longhorns: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2026/Texas.pdf",
+      "Guide processing failed for Texas Longhorns: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "Found guide for Georgia Bulldogs: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2026/Georgia.pdf",
+      "Guide processing failed for Georgia Bulldogs: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    ],
+    "guide_extractions": [],
+    "matchup_angles": [],
+    "used_sources": [],
+    "model_context": {}
+  }
+}
