@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Louisiana Tech Bulldogs | +3.5 (-120) | FanDuel | 49.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Georgia Southern Eagles | -3.5 (+100) | FanDuel | 50.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Louisiana Tech Bulldogs | +2.5 (+102) | FanDuel | 41.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Georgia Southern Eagles | -2.5 (-110) | theScore Bet | 57.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 
 ## Our Take
 
-The Louisiana Tech Bulldogs visit the Georgia Southern Eagles at Allen E. Paulson Stadium. We make **Georgia Southern -5**, compared with a market line of -3.
+The Louisiana Tech Bulldogs visit the Georgia Southern Eagles at Allen E. Paulson Stadium. We make **Georgia Southern -7**, compared with a market line of -2.5.
 
-The best number we found is Georgia Southern -3.5 at +100. We see a 0.6% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Georgia Southern -2.5 at -110. We give Georgia Southern a 57.8% chance to cover, which creates an 5.4% edge for us. That clears our 3% threshold, so Georgia Southern is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

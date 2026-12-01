@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| UCLA Bruins | +13.5 (-105) | Caesars | 39.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Indiana Hoosiers | -13.5 (-112) | DraftKings | 59.5% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| UCLA Bruins | +14.5 (-115) | theScore Bet | 54.6% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
+| Indiana Hoosiers | -14.5 (-104) | FanDuel | 45.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The UCLA Bruins visit the Indiana Hoosiers at Lucas Oil Stadium. We make **Indiana -19**, compared with a market line of -13.5.
+The UCLA Bruins visit the Indiana Hoosiers at Lucas Oil Stadium. We make **UCLA +13**, compared with a market line of +14.
 
-The best number we found is Indiana -13.5 at -112. We give Indiana a 59.5% chance to cover, which creates an 6.6% edge for us. That clears our 3% threshold, so Indiana is a bet.
+The best number we found is UCLA +14.5 at -115. We see a 1.1% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -25,40 +25,40 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <thead>
 <tr>
 <th>Stat</th>
-<th>Indiana</th>
 <th>UCLA</th>
+<th>Indiana</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="btb-stat-name">Offensive Pass EPA Rank</td>
-<td class="btb-better">#20</td>
 <td>#55</td>
+<td class="btb-better">#20</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
-<td class="btb-better">#59</td>
 <td>#124</td>
+<td class="btb-better">#59</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>
-<td>#12</td>
 <td class="btb-better">#2</td>
+<td>#12</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Rush EPA Rank</td>
-<td>#32</td>
 <td class="btb-better">#8</td>
+<td>#32</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Eckel Rate Rank</td>
-<td>#101</td>
 <td class="btb-better">#44</td>
+<td>#101</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Eckel Rate Rank</td>
-<td class="btb-better">#9</td>
 <td>#79</td>
+<td class="btb-better">#9</td>
 </tr>
 </tbody>
 </table>

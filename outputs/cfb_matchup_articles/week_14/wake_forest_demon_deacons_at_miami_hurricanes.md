@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Wake Forest Demon Deacons | +3.5 (-118) | BetRivers | 50.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Miami Hurricanes | -3.5 (+100) | FanDuel | 48.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Wake Forest Demon Deacons | +3.5 (-114) | FanDuel | 50.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Miami Hurricanes | -3.5 (-102) | Caesars | 48.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Wake Forest Demon Deacons visit the Miami Hurricanes at Bank of America Stadium. We make **Miami -4**, compared with a market line of -3.5.
 
-The best number we found is Miami -3.5 at +100. We see a -1.1% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Miami -3.5 at -102. We see a -1.6% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

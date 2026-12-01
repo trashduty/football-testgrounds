@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Toledo Rockets | -7.5 (+100) | FanDuel | 51.5% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
-| Buffalo Bulls | +7.5 (-109) | Caesars | 48.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Toledo Rockets | -7.5 (+100) | FanDuel | 47.5% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Buffalo Bulls | +7.5 (-109) | Caesars | 52.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Toledo Rockets visit the Buffalo Bulls at Ford Field. We make **Toledo -9.5**, compared with a market line of -7.5.
+The Toledo Rockets visit the Buffalo Bulls at Ford Field. We make **Buffalo +7.5**, compared with a market line of +7.5.
 
-The best number we found is Toledo -7.5 at +100. We see a 1.5% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Buffalo +7.5 at -109. We see a 0.4% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -25,40 +25,40 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <thead>
 <tr>
 <th>Stat</th>
-<th>Toledo</th>
 <th>Buffalo</th>
+<th>Toledo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="btb-stat-name">Offensive Pass EPA Rank</td>
-<td class="btb-better">#53</td>
 <td>#111</td>
+<td class="btb-better">#53</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
-<td>#58</td>
 <td class="btb-better">#38</td>
+<td>#58</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>
-<td class="btb-better">#15</td>
 <td>#71</td>
+<td class="btb-better">#15</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Rush EPA Rank</td>
-<td class="btb-better">#10</td>
 <td>#85</td>
+<td class="btb-better">#10</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Eckel Rate Rank</td>
-<td class="btb-better">#12</td>
 <td>#23</td>
+<td class="btb-better">#12</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Eckel Rate Rank</td>
-<td class="btb-better">#27</td>
 <td>#81</td>
+<td class="btb-better">#27</td>
 </tr>
 </tbody>
 </table>

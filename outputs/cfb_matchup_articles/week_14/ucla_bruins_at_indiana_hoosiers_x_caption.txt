@@ -1,9 +1,9 @@
-Our model is 5.5 points away from the market on UCLA-Indiana.
+Our model is 1 point away from the market on UCLA-Indiana.
 
-We make Indiana -19. The market is -13.5.
+We make UCLA +13. The market is +14.
 
-Best number: Indiana -13.5 -112. We give it a 59.5% chance to cover with a 6.6% edge.
+We see some disagreement, but the available price does not clear our threshold, so we are passing.
 
-We broke down what is driving the difference — including the matchup that concerns us most.
+We broke down why our model differs and what would matter most in the matchup.
 
 Full breakdown ↓
