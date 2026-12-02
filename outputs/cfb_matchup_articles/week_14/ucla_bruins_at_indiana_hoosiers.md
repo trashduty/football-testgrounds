@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| UCLA Bruins | +14.5 (-115) | theScore Bet | 54.6% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
-| Indiana Hoosiers | -14.5 (-104) | FanDuel | 45.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| UCLA Bruins | +13.5 (+100) | FanDuel | 52.0% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
+| Indiana Hoosiers | -13.5 (-115) | BetRivers | 47.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The UCLA Bruins visit the Indiana Hoosiers at Lucas Oil Stadium. We make **UCLA +13**, compared with a market line of +14.
 
-The best number we found is UCLA +14.5 at -115. We see a 1.1% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is UCLA +13.5 at +100. We see a 2.0% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

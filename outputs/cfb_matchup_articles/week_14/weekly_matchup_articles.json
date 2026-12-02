@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T13:12:30.937712+00:00",
+  "generated_at_utc": "2026-12-02T13:11:12.659010+00:00",
   "season": 2026,
   "week": 14,
   "articles": [
@@ -23,11 +23,11 @@
       "opp_short": "Jacksonville Stat",
       "model_prediction": -15.0,
       "market_line": -13.0,
-      "best_line": -11.5,
-      "best_price": "-110",
-      "best_book": "BetRivers",
-      "cover_probability": 0.5404203,
-      "edge": 0.01661077619047613,
+      "best_line": -13.5,
+      "best_price": "-105",
+      "best_book": "DraftKings",
+      "cover_probability": 0.51018408,
+      "edge": -0.0020110419512194833,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -50,7 +50,7 @@
         "x_caption": "jacksonville_state_gamecocks_at_liberty_flames_x_caption.txt",
         "seo_file": "jacksonville_state_gamecocks_at_liberty_flames_seo.txt",
         "seo_title": "Jacksonville Stat vs Liberty Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Liberty -15 vs a market line of -13. See the best available spread, 54.0% cover probability, matchup stats, and our full Jacksonville Stat-Liberty analysis."
+        "seo_description": "Our model makes Liberty -15 vs a market line of -13. See the best available spread, 51.0% cover probability, matchup stats, and our full Jacksonville Stat-Liberty analysis."
       },
       "html_path": "jacksonville_state_gamecocks_at_liberty_flames.html",
       "source_audit_path": "jacksonville_state_gamecocks_at_liberty_flames.sources.json"
@@ -176,12 +176,12 @@
       "opp_name": "UTSA Roadrunners",
       "opp_short": "UT San Antonio",
       "model_prediction": 7.5,
-      "market_line": 7.5,
-      "best_line": 7.5,
-      "best_price": "-110",
+      "market_line": 7.0,
+      "best_line": 6.5,
+      "best_price": "100",
       "best_book": "FanDuel",
-      "cover_probability": 0.53298478,
-      "edge": 0.009175256190476211,
+      "cover_probability": 0.49546116,
+      "edge": -0.0045388399999999884,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -204,7 +204,7 @@
         "x_caption": "north_texas_mean_green_at_utsa_roadrunners_x_caption.txt",
         "seo_file": "north_texas_mean_green_at_utsa_roadrunners_seo.txt",
         "seo_title": "North Texas vs UT San Antonio Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes North Texas +7.5 vs a market line of +7.5. See the best available spread, 53.3% cover probability, matchup stats, and our full North Texas-UT San Antonio analysis."
+        "seo_description": "Our model makes North Texas +7.5 vs a market line of +7. See the best available spread, 49.5% cover probability, matchup stats, and our full North Texas-UT San Antonio analysis."
       },
       "html_path": "north_texas_mean_green_at_utsa_roadrunners.html",
       "source_audit_path": "north_texas_mean_green_at_utsa_roadrunners.sources.json"
@@ -230,10 +230,10 @@
       "model_prediction": -19.0,
       "market_line": -16.5,
       "best_line": -16.5,
-      "best_price": "-110",
-      "best_book": "BetMGM",
+      "best_price": "-115",
+      "best_book": "Fanatics",
       "cover_probability": 0.52982275,
-      "edge": 0.006013226190476173,
+      "edge": -0.0050609709302325,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -272,19 +272,19 @@
       "home_logo": "http://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
       "away_id": 251,
       "home_id": 61,
-      "bet_id": 251,
-      "opp_id": 61,
-      "bet_name": "Texas Longhorns",
-      "bet_short": "Texas",
-      "opp_name": "Georgia Bulldogs",
-      "opp_short": "Georgia",
-      "model_prediction": 10.5,
-      "market_line": 9.5,
-      "best_line": 10.5,
-      "best_price": "-110",
+      "bet_id": 61,
+      "opp_id": 251,
+      "bet_name": "Georgia Bulldogs",
+      "bet_short": "Georgia",
+      "opp_name": "Texas Longhorns",
+      "opp_short": "Texas",
+      "model_prediction": -10.5,
+      "market_line": -9.5,
+      "best_line": -9.5,
+      "best_price": "-105",
       "best_book": "theScore Bet",
-      "cover_probability": 0.52094113,
-      "edge": -0.0028683938095238615,
+      "cover_probability": 0.50044374,
+      "edge": -0.011751381951219497,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -308,7 +308,7 @@
         "x_caption": "texas_longhorns_at_georgia_bulldogs_x_caption.txt",
         "seo_file": "texas_longhorns_at_georgia_bulldogs_seo.txt",
         "seo_title": "Texas vs Georgia Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Texas +10.5 vs a market line of +9.5. See the best available spread, 52.1% cover probability, matchup stats, and our full Texas-Georgia analysis."
+        "seo_description": "Our model makes Georgia -10.5 vs a market line of -9.5. See the best available spread, 50.0% cover probability, matchup stats, and our full Texas-Georgia analysis."
       },
       "html_path": "texas_longhorns_at_georgia_bulldogs.html",
       "source_audit_path": "texas_longhorns_at_georgia_bulldogs.sources.json"
@@ -386,10 +386,10 @@
       "model_prediction": 7.5,
       "market_line": 7.5,
       "best_line": 7.5,
-      "best_price": "-109",
+      "best_price": "-114",
       "best_book": "Caesars",
       "cover_probability": 0.52595124,
-      "edge": 0.004420139521531197,
+      "edge": -0.006759040373831682,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -437,11 +437,11 @@
       "opp_short": "Indiana",
       "model_prediction": 13.0,
       "market_line": 14.0,
-      "best_line": 14.5,
-      "best_price": "-115",
-      "best_book": "theScore Bet",
-      "cover_probability": 0.54581951,
-      "edge": 0.010935789069767443,
+      "best_line": 13.5,
+      "best_price": "100",
+      "best_book": "FanDuel",
+      "cover_probability": 0.52033029,
+      "edge": 0.020330289999999973,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -464,7 +464,7 @@
         "x_caption": "ucla_bruins_at_indiana_hoosiers_x_caption.txt",
         "seo_file": "ucla_bruins_at_indiana_hoosiers_seo.txt",
         "seo_title": "UCLA vs Indiana Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes UCLA +13 vs a market line of +14. See the best available spread, 54.6% cover probability, matchup stats, and our full UCLA-Indiana analysis."
+        "seo_description": "Our model makes UCLA +13 vs a market line of +14. See the best available spread, 52.0% cover probability, matchup stats, and our full UCLA-Indiana analysis."
       },
       "html_path": "ucla_bruins_at_indiana_hoosiers.html",
       "source_audit_path": "ucla_bruins_at_indiana_hoosiers.sources.json"
