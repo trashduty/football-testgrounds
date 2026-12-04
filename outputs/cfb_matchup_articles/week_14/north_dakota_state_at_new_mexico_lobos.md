@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| North Dakota State | +6.5 (+104) | FanDuel | 41.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| New Mexico Lobos | -7.5 (+100) | theScore Bet | 55.5% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| North Dakota State | +9.5 (-105) | BetMGM | 44.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| New Mexico Lobos | -9.5 (-106) | FanDuel | 55.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 
 ## Our Take
 
-The North Dakota State visit the New Mexico Lobos at University Stadium (NM). We make **New Mexico -11.5**, compared with a market line of -7.
+The North Dakota State visit the New Mexico Lobos at University Stadium (NM). We make **New Mexico -13**, compared with a market line of -9.5.
 
-The best number we found is New Mexico -7.5 at +100. We give New Mexico a 55.5% chance to cover, which creates an 5.5% edge for us. That clears our 3% threshold, so New Mexico is a bet.
+The best number we found is New Mexico -9.5 at -106. We give New Mexico a 55.1% chance to cover, which creates an 3.6% edge for us. That clears our 3% threshold, so New Mexico is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

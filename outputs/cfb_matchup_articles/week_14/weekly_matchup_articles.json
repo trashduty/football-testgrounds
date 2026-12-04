@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T13:11:12.659010+00:00",
+  "generated_at_utc": "2026-12-04T13:09:24.252057+00:00",
   "season": 2026,
   "week": 14,
   "articles": [
@@ -22,12 +22,12 @@
       "opp_name": "Jacksonville State Gamecocks",
       "opp_short": "Jacksonville Stat",
       "model_prediction": -15.0,
-      "market_line": -13.0,
-      "best_line": -13.5,
-      "best_price": "-105",
-      "best_book": "DraftKings",
-      "cover_probability": 0.51018408,
-      "edge": -0.0020110419512194833,
+      "market_line": -12.5,
+      "best_line": -11.5,
+      "best_price": "-110",
+      "best_book": "Fanatics",
+      "cover_probability": 0.5404203,
+      "edge": 0.01661077619047613,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -50,7 +50,7 @@
         "x_caption": "jacksonville_state_gamecocks_at_liberty_flames_x_caption.txt",
         "seo_file": "jacksonville_state_gamecocks_at_liberty_flames_seo.txt",
         "seo_title": "Jacksonville Stat vs Liberty Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Liberty -15 vs a market line of -13. See the best available spread, 51.0% cover probability, matchup stats, and our full Jacksonville Stat-Liberty analysis."
+        "seo_description": "Our model makes Liberty -15 vs a market line of -12.5. See the best available spread, 54.0% cover probability, matchup stats, and our full Jacksonville Stat-Liberty analysis."
       },
       "html_path": "jacksonville_state_gamecocks_at_liberty_flames.html",
       "source_audit_path": "jacksonville_state_gamecocks_at_liberty_flames.sources.json"
@@ -73,13 +73,13 @@
       "bet_short": "Georgia Southern",
       "opp_name": "Louisiana Tech Bulldogs",
       "opp_short": "Louisiana Tech",
-      "model_prediction": -7.0,
-      "market_line": -2.5,
-      "best_line": -2.5,
-      "best_price": "-110",
+      "model_prediction": -7.5,
+      "market_line": -3.0,
+      "best_line": -3.5,
+      "best_price": "105",
       "best_book": "theScore Bet",
-      "cover_probability": 0.5783045,
-      "edge": 0.05449497619047616,
+      "cover_probability": 0.54878983,
+      "edge": 0.06098495195121956,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -101,7 +101,7 @@
         "x_caption": "louisiana_tech_bulldogs_at_georgia_southern_eagles_x_caption.txt",
         "seo_file": "louisiana_tech_bulldogs_at_georgia_southern_eagles_seo.txt",
         "seo_title": "Louisiana Tech vs Georgia Southern Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Georgia Southern -7 vs a market line of -2.5. See the best available spread, 57.8% cover probability, matchup stats, and our full Louisiana Tech-Georgia Southern analysis."
+        "seo_description": "Our model makes Georgia Southern -7.5 vs a market line of -3. See the best available spread, 54.9% cover probability, matchup stats, and our full Louisiana Tech-Georgia Southern analysis."
       },
       "html_path": "louisiana_tech_bulldogs_at_georgia_southern_eagles.html",
       "source_audit_path": "louisiana_tech_bulldogs_at_georgia_southern_eagles.sources.json"
@@ -124,13 +124,13 @@
       "bet_short": "New Mexico",
       "opp_name": "North Dakota State",
       "opp_short": "North Dakota State",
-      "model_prediction": -11.5,
-      "market_line": -7.0,
-      "best_line": -7.5,
-      "best_price": "100",
-      "best_book": "theScore Bet",
-      "cover_probability": 0.55478386,
-      "edge": 0.05478386000000002,
+      "model_prediction": -13.0,
+      "market_line": -9.5,
+      "best_line": -9.5,
+      "best_price": "-106",
+      "best_book": "FanDuel",
+      "cover_probability": 0.55074272,
+      "edge": 0.03617961320388352,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -152,7 +152,7 @@
         "x_caption": "north_dakota_state_at_new_mexico_lobos_x_caption.txt",
         "seo_file": "north_dakota_state_at_new_mexico_lobos_seo.txt",
         "seo_title": "North Dakota State vs New Mexico Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes New Mexico -11.5 vs a market line of -7. See the best available spread, 55.5% cover probability, matchup stats, and our full North Dakota State-New Mexico analysis."
+        "seo_description": "Our model makes New Mexico -13 vs a market line of -9.5. See the best available spread, 55.1% cover probability, matchup stats, and our full North Dakota State-New Mexico analysis."
       },
       "html_path": "north_dakota_state_at_new_mexico_lobos.html",
       "source_audit_path": "north_dakota_state_at_new_mexico_lobos.sources.json"
@@ -175,13 +175,13 @@
       "bet_short": "North Texas",
       "opp_name": "UTSA Roadrunners",
       "opp_short": "UT San Antonio",
-      "model_prediction": 7.5,
-      "market_line": 7.0,
-      "best_line": 6.5,
-      "best_price": "100",
-      "best_book": "FanDuel",
-      "cover_probability": 0.49546116,
-      "edge": -0.0045388399999999884,
+      "model_prediction": 6.0,
+      "market_line": 5.0,
+      "best_line": 6.0,
+      "best_price": "-110",
+      "best_book": "BetRivers",
+      "cover_probability": 0.50505162,
+      "edge": -0.0187579038095238,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -204,7 +204,7 @@
         "x_caption": "north_texas_mean_green_at_utsa_roadrunners_x_caption.txt",
         "seo_file": "north_texas_mean_green_at_utsa_roadrunners_seo.txt",
         "seo_title": "North Texas vs UT San Antonio Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes North Texas +7.5 vs a market line of +7. See the best available spread, 49.5% cover probability, matchup stats, and our full North Texas-UT San Antonio analysis."
+        "seo_description": "Our model makes North Texas +6 vs a market line of +5. See the best available spread, 50.5% cover probability, matchup stats, and our full North Texas-UT San Antonio analysis."
       },
       "html_path": "north_texas_mean_green_at_utsa_roadrunners.html",
       "source_audit_path": "north_texas_mean_green_at_utsa_roadrunners.sources.json"
@@ -227,13 +227,13 @@
       "bet_short": "Boise State",
       "opp_name": "San Diego State Aztecs",
       "opp_short": "San Diego State",
-      "model_prediction": -19.0,
-      "market_line": -16.5,
-      "best_line": -16.5,
-      "best_price": "-115",
-      "best_book": "Fanatics",
-      "cover_probability": 0.52982275,
-      "edge": -0.0050609709302325,
+      "model_prediction": -19.5,
+      "market_line": -17.5,
+      "best_line": -17.5,
+      "best_price": "-106",
+      "best_book": "Caesars",
+      "cover_probability": 0.51963985,
+      "edge": 0.005076743203883516,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -255,7 +255,7 @@
         "x_caption": "san_diego_state_aztecs_at_boise_state_broncos_x_caption.txt",
         "seo_file": "san_diego_state_aztecs_at_boise_state_broncos_seo.txt",
         "seo_title": "San Diego State vs Boise State Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Boise State -19 vs a market line of -16.5. See the best available spread, 53.0% cover probability, matchup stats, and our full San Diego State-Boise State analysis."
+        "seo_description": "Our model makes Boise State -19.5 vs a market line of -17.5. See the best available spread, 52.0% cover probability, matchup stats, and our full San Diego State-Boise State analysis."
       },
       "html_path": "san_diego_state_aztecs_at_boise_state_broncos.html",
       "source_audit_path": "san_diego_state_aztecs_at_boise_state_broncos.sources.json"
@@ -278,13 +278,13 @@
       "bet_short": "Georgia",
       "opp_name": "Texas Longhorns",
       "opp_short": "Texas",
-      "model_prediction": -10.5,
-      "market_line": -9.5,
-      "best_line": -9.5,
-      "best_price": "-105",
-      "best_book": "theScore Bet",
-      "cover_probability": 0.50044374,
-      "edge": -0.011751381951219497,
+      "model_prediction": -9.5,
+      "market_line": -8.5,
+      "best_line": -8.5,
+      "best_price": "-106",
+      "best_book": "Caesars",
+      "cover_probability": 0.49748019,
+      "edge": -0.01708291679611651,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -308,7 +308,7 @@
         "x_caption": "texas_longhorns_at_georgia_bulldogs_x_caption.txt",
         "seo_file": "texas_longhorns_at_georgia_bulldogs_seo.txt",
         "seo_title": "Texas vs Georgia Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Georgia -10.5 vs a market line of -9.5. See the best available spread, 50.0% cover probability, matchup stats, and our full Texas-Georgia analysis."
+        "seo_description": "Our model makes Georgia -9.5 vs a market line of -8.5. See the best available spread, 49.7% cover probability, matchup stats, and our full Texas-Georgia analysis."
       },
       "html_path": "texas_longhorns_at_georgia_bulldogs.html",
       "source_audit_path": "texas_longhorns_at_georgia_bulldogs.sources.json"
@@ -334,10 +334,10 @@
       "model_prediction": 2.0,
       "market_line": 2.5,
       "best_line": 2.5,
-      "best_price": "100",
-      "best_book": "Fanatics",
+      "best_price": "-104",
+      "best_book": "Caesars",
       "cover_probability": 0.50174527,
-      "edge": 0.001745270000000021,
+      "edge": -0.008058651568627395,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -386,10 +386,10 @@
       "model_prediction": 7.5,
       "market_line": 7.5,
       "best_line": 7.5,
-      "best_price": "-114",
-      "best_book": "Caesars",
+      "best_price": "-110",
+      "best_book": "BetMGM",
       "cover_probability": 0.52595124,
-      "edge": -0.006759040373831682,
+      "edge": 0.002141716190476206,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -438,10 +438,10 @@
       "model_prediction": 13.0,
       "market_line": 14.0,
       "best_line": 13.5,
-      "best_price": "100",
+      "best_price": "-104",
       "best_book": "FanDuel",
       "cover_probability": 0.52033029,
-      "edge": 0.020330289999999973,
+      "edge": 0.010526368431372557,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -487,13 +487,13 @@
       "bet_short": "Miami",
       "opp_name": "Wake Forest Demon Deacons",
       "opp_short": "Wake Forest",
-      "model_prediction": -4.0,
-      "market_line": -3.5,
+      "model_prediction": -3.5,
+      "market_line": -3.0,
       "best_line": -3.5,
-      "best_price": "-102",
-      "best_book": "Caesars",
-      "cover_probability": 0.48871327,
-      "edge": -0.016237225049504977,
+      "best_price": "100",
+      "best_book": "FanDuel",
+      "cover_probability": 0.4801296,
+      "edge": -0.01987040000000001,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -517,7 +517,7 @@
         "x_caption": "wake_forest_demon_deacons_at_miami_hurricanes_x_caption.txt",
         "seo_file": "wake_forest_demon_deacons_at_miami_hurricanes_seo.txt",
         "seo_title": "Wake Forest vs Miami Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Miami -4 vs a market line of -3.5. See the best available spread, 48.9% cover probability, matchup stats, and our full Wake Forest-Miami analysis."
+        "seo_description": "Our model makes Miami -3.5 vs a market line of -3. See the best available spread, 48.0% cover probability, matchup stats, and our full Wake Forest-Miami analysis."
       },
       "html_path": "wake_forest_demon_deacons_at_miami_hurricanes.html",
       "source_audit_path": "wake_forest_demon_deacons_at_miami_hurricanes.sources.json"

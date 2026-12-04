@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Tech Red Raiders | +2.5 (+100) | Fanatics | 50.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Utah Utes | -3.0 (-102) | BetMGM | 46.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Tech Red Raiders | +2.5 (-104) | Caesars | 50.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Utah Utes | -2.5 (-110) | BetMGM | 48.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Texas Tech Red Raiders visit the Utah Utes at AT&T Stadium. We make **Texas Tech +2**, compared with a market line of +2.5.
 
-The best number we found is Texas Tech +2.5 at +100. We see a 0.2% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Texas Tech +2.5 at -104. We see a -0.8% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

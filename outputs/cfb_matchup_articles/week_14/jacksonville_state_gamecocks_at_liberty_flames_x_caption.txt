@@ -1,6 +1,6 @@
-Our model is 2 points away from the market on Jacksonville Stat-Liberty.
+Our model is 2.5 points away from the market on Jacksonville Stat-Liberty.
 
-We make Liberty -15. The market is -13.
+We make Liberty -15. The market is -12.5.
 
 We see some disagreement, but the available price does not clear our threshold, so we are passing.
 

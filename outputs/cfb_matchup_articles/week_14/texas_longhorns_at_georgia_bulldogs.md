@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Longhorns | +9.5 (-105) | Caesars | 49.8% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Georgia Bulldogs | -9.5 (-105) | theScore Bet | 50.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Longhorns | +8.5 (-110) | theScore Bet | 50.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Georgia Bulldogs | -8.5 (-106) | Caesars | 49.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Texas Longhorns visit the Georgia Bulldogs at Mercedes-Benz Stadium. We make **Georgia -10.5**, compared with a market line of -9.5.
+The Texas Longhorns visit the Georgia Bulldogs at Mercedes-Benz Stadium. We make **Georgia -9.5**, compared with a market line of -8.5.
 
-The best number we found is Georgia -9.5 at -105. We see a -1.2% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Georgia -8.5 at -106. We see a -1.7% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

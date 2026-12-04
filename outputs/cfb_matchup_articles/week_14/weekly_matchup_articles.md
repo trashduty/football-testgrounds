@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Jacksonville State Gamecocks | +13.0 (-108) | BetMGM | 47.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Liberty Flames | -13.5 (-105) | DraftKings | 51.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Jacksonville State Gamecocks | +12.5 (-108) | Caesars | 47.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Liberty Flames | -11.5 (-110) | Fanatics | 54.0% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
 
 ## Our Take
 
-The Jacksonville State Gamecocks visit the Liberty Flames at Williams Stadium (VA). We make **Liberty -15**, compared with a market line of -13.
+The Jacksonville State Gamecocks visit the Liberty Flames at Williams Stadium (VA). We make **Liberty -15**, compared with a market line of -12.5.
 
-The best number we found is Liberty -13.5 at -105. We see a -0.2% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Liberty -11.5 at -110. We see a 1.7% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -83,14 +83,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Louisiana Tech Bulldogs | +2.5 (+100) | Caesars | 41.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Georgia Southern Eagles | -2.5 (-110) | theScore Bet | 57.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Louisiana Tech Bulldogs | +3.5 (-120) | FanDuel | 44.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Georgia Southern Eagles | -3.5 (+105) | theScore Bet | 54.9% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 
 ## Our Take
 
-The Louisiana Tech Bulldogs visit the Georgia Southern Eagles at Allen E. Paulson Stadium. We make **Georgia Southern -7**, compared with a market line of -2.5.
+The Louisiana Tech Bulldogs visit the Georgia Southern Eagles at Allen E. Paulson Stadium. We make **Georgia Southern -7.5**, compared with a market line of -3.
 
-The best number we found is Georgia Southern -2.5 at -110. We give Georgia Southern a 57.8% chance to cover, which creates an 5.4% edge for us. That clears our 3% threshold, so Georgia Southern is a bet.
+The best number we found is Georgia Southern -3.5 at +105. We give Georgia Southern a 54.9% chance to cover, which creates an 6.1% edge for us. That clears our 3% threshold, so Georgia Southern is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -160,14 +160,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| North Dakota State | +6.5 (+104) | FanDuel | 41.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| New Mexico Lobos | -7.5 (+100) | theScore Bet | 55.5% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| North Dakota State | +9.5 (-105) | BetMGM | 44.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| New Mexico Lobos | -9.5 (-106) | FanDuel | 55.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 
 ## Our Take
 
-The North Dakota State visit the New Mexico Lobos at University Stadium (NM). We make **New Mexico -11.5**, compared with a market line of -7.
+The North Dakota State visit the New Mexico Lobos at University Stadium (NM). We make **New Mexico -13**, compared with a market line of -9.5.
 
-The best number we found is New Mexico -7.5 at +100. We give New Mexico a 55.5% chance to cover, which creates an 5.5% edge for us. That clears our 3% threshold, so New Mexico is a bet.
+The best number we found is New Mexico -9.5 at -106. We give New Mexico a 55.1% chance to cover, which creates an 3.6% edge for us. That clears our 3% threshold, so New Mexico is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -237,14 +237,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| North Texas Mean Green | +6.5 (+100) | FanDuel | 49.5% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| UTSA Roadrunners | -7.5 (+100) | theScore Bet | 47.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| North Texas Mean Green | +6.0 (-110) | BetRivers | 50.5% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| UTSA Roadrunners | -5.0 (-108) | BetMGM | 49.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The North Texas Mean Green visit the UTSA Roadrunners at Alamodome. We make **North Texas +7.5**, compared with a market line of +7.
+The North Texas Mean Green visit the UTSA Roadrunners at Alamodome. We make **North Texas +6**, compared with a market line of +5.
 
-The best number we found is North Texas +6.5 at +100. We see a -0.5% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is North Texas +6.0 at -110. We see a -1.9% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -314,14 +314,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| San Diego State Aztecs | +16.5 (+100) | FanDuel | 47.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Boise State Broncos | -16.5 (-115) | Fanatics | 53.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| San Diego State Aztecs | +17.5 (-110) | BetMGM | 48.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Boise State Broncos | -17.5 (-106) | Caesars | 52.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The San Diego State Aztecs visit the Boise State Broncos at Albertsons Stadium. We make **Boise State -19**, compared with a market line of -16.5.
+The San Diego State Aztecs visit the Boise State Broncos at Albertsons Stadium. We make **Boise State -19.5**, compared with a market line of -17.5.
 
-The best number we found is Boise State -16.5 at -115. We see a -0.5% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Boise State -17.5 at -106. We see a 0.5% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -391,14 +391,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Longhorns | +9.5 (-105) | Caesars | 49.8% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Georgia Bulldogs | -9.5 (-105) | theScore Bet | 50.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Longhorns | +8.5 (-110) | theScore Bet | 50.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Georgia Bulldogs | -8.5 (-106) | Caesars | 49.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Texas Longhorns visit the Georgia Bulldogs at Mercedes-Benz Stadium. We make **Georgia -10.5**, compared with a market line of -9.5.
+The Texas Longhorns visit the Georgia Bulldogs at Mercedes-Benz Stadium. We make **Georgia -9.5**, compared with a market line of -8.5.
 
-The best number we found is Georgia -9.5 at -105. We see a -1.2% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Georgia -8.5 at -106. We see a -1.7% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -468,14 +468,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Tech Red Raiders | +2.5 (+100) | Fanatics | 50.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Utah Utes | -3.0 (-102) | BetMGM | 46.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Tech Red Raiders | +2.5 (-104) | Caesars | 50.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Utah Utes | -2.5 (-110) | BetMGM | 48.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Texas Tech Red Raiders visit the Utah Utes at AT&T Stadium. We make **Texas Tech +2**, compared with a market line of +2.5.
 
-The best number we found is Texas Tech +2.5 at +100. We see a 0.2% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Texas Tech +2.5 at -104. We see a -0.8% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -545,14 +545,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Toledo Rockets | -7.5 (+100) | FanDuel | 47.5% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Buffalo Bulls | +7.5 (-114) | Caesars | 52.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Toledo Rockets | -7.5 (-105) | FanDuel | 47.5% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Buffalo Bulls | +7.5 (-110) | BetMGM | 52.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Toledo Rockets visit the Buffalo Bulls at Ford Field. We make **Buffalo +7.5**, compared with a market line of +7.5.
 
-The best number we found is Buffalo +7.5 at -114. We see a -0.7% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Buffalo +7.5 at -110. We see a 0.2% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -622,14 +622,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| UCLA Bruins | +13.5 (+100) | FanDuel | 52.0% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
-| Indiana Hoosiers | -13.5 (-115) | BetRivers | 47.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| UCLA Bruins | +13.5 (-104) | FanDuel | 52.0% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
+| Indiana Hoosiers | -13.5 (-115) | theScore Bet | 47.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The UCLA Bruins visit the Indiana Hoosiers at Lucas Oil Stadium. We make **UCLA +13**, compared with a market line of +14.
 
-The best number we found is UCLA +13.5 at +100. We see a 2.0% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is UCLA +13.5 at -104. We see a 1.1% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -699,14 +699,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Wake Forest Demon Deacons | +3.5 (-115) | BetRivers | 50.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Miami Hurricanes | -3.5 (-102) | Caesars | 48.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Wake Forest Demon Deacons | +3.5 (-120) | BetRivers | 51.8% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Miami Hurricanes | -3.5 (+100) | FanDuel | 48.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Wake Forest Demon Deacons visit the Miami Hurricanes at Bank of America Stadium. We make **Miami -4**, compared with a market line of -3.5.
+The Wake Forest Demon Deacons visit the Miami Hurricanes at Bank of America Stadium. We make **Miami -3.5**, compared with a market line of -3.
 
-The best number we found is Miami -3.5 at -102. We see a -1.6% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Miami -3.5 at +100. We see a -2.0% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
