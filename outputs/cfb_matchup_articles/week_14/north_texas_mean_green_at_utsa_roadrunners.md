@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| North Texas Mean Green | +6.0 (-110) | BetRivers | 50.5% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| UTSA Roadrunners | -5.0 (-108) | BetMGM | 49.2% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| North Texas Mean Green | +5.5 (-113) | BetRivers | 51.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| UTSA Roadrunners | -4.5 (-105) | BetMGM | 49.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The North Texas Mean Green visit the UTSA Roadrunners at Alamodome. We make **North Texas +6**, compared with a market line of +5.
+The North Texas Mean Green visit the UTSA Roadrunners at Alamodome. We make **UT San Antonio -5.5**, compared with a market line of -4.5.
 
-The best number we found is North Texas +6.0 at -110. We see a -1.9% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is UT San Antonio -4.5 at -105. We see a -1.4% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -25,40 +25,40 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <thead>
 <tr>
 <th>Stat</th>
-<th>North Texas</th>
 <th>UT San Antonio</th>
+<th>North Texas</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="btb-stat-name">Offensive Pass EPA Rank</td>
-<td class="btb-better">#12</td>
-<td>#83</td>
+<td>#84</td>
+<td class="btb-better">#11</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
-<td class="btb-better">#6</td>
 <td>#23</td>
+<td class="btb-better">#5</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>
-<td>#109</td>
 <td class="btb-better">#105</td>
+<td>#109</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Rush EPA Rank</td>
+<td>#82</td>
 <td class="btb-better">#37</td>
-<td>#83</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Eckel Rate Rank</td>
-<td>#41</td>
 <td class="btb-better">#10</td>
+<td>#40</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Eckel Rate Rank</td>
-<td class="btb-better">#63</td>
-<td>#74</td>
+<td>#75</td>
+<td class="btb-better">#62</td>
 </tr>
 </tbody>
 </table>
@@ -67,8 +67,5 @@ These ranks are across unique FBS teams over each team's last 10 games. Eckel ra
 
 ## Best Bets Of The Week
 
-Our model found edges of at least 3% on **2 games** this week.
-
-Want this same view for every matchup? Members get our projected line, cover probability, edge, and best available sportsbook price across the full CFB and NFL slate at btb-analytics.com/member-access.
 
 <p align='center'><em>Built from our model. We target a 55-57% win rate and publish every result, wins and losses.</em></p>
