@@ -1,0 +1,28 @@
+{
+  "game": "Boise State Broncos@Texas Longhorns",
+  "season": 2026,
+  "week": 16,
+  "generated_at_utc": "2026-12-07T13:10:53.492176+00:00",
+  "model_prediction": 19.5,
+  "market_line": 20.5,
+  "best_line": 20.5,
+  "best_price": "-108",
+  "best_book": "BetRivers",
+  "cover_probability": 0.5253246,
+  "edge": 0.006093830769230757,
+  "bet_short": "Boise State",
+  "guide_enrichment": {
+    "enabled": false,
+    "narrative": "",
+    "matchup_to_watch": "",
+    "guide_status": [
+      "No guide found for Boise State Broncos. Expected PDF: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2026/Boise State.pdf",
+      "Found guide for Texas Longhorns: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2026/Texas.pdf",
+      "Guide processing failed for Texas Longhorns: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    ],
+    "guide_extractions": [],
+    "matchup_angles": [],
+    "used_sources": [],
+    "model_context": {}
+  }
+}
