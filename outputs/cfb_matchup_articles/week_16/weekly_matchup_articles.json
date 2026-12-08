@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T13:10:45.179322+00:00",
+  "generated_at_utc": "2026-12-08T13:09:18.344558+00:00",
   "season": 2026,
   "week": 16,
   "articles": [
@@ -24,10 +24,10 @@
       "model_prediction": 19.5,
       "market_line": 20.5,
       "best_line": 20.5,
-      "best_price": "-108",
-      "best_book": "BetRivers",
+      "best_price": "-106",
+      "best_book": "Caesars",
       "cover_probability": 0.5253246,
-      "edge": 0.006093830769230757,
+      "edge": 0.010761493203883532,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -73,13 +73,13 @@
       "bet_short": "Indiana",
       "opp_name": "BYU Cougars",
       "opp_short": "BYU",
-      "model_prediction": -1.0,
-      "market_line": -1.5,
-      "best_line": -1.5,
-      "best_price": "105",
+      "model_prediction": 1.5,
+      "market_line": 2.0,
+      "best_line": 1.5,
+      "best_price": "-105",
       "best_book": "DraftKings",
-      "cover_probability": 0.49104338,
-      "edge": 0.003238501951219497,
+      "cover_probability": 0.49410802,
+      "edge": -0.018087101951219542,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -103,7 +103,7 @@
         "x_caption": "indiana_hoosiers_at_byu_cougars_x_caption.txt",
         "seo_file": "indiana_hoosiers_at_byu_cougars_seo.txt",
         "seo_title": "Indiana vs BYU Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Indiana -1 vs a market line of -1.5. See the best available spread, 49.1% cover probability, matchup stats, and our full Indiana-BYU analysis."
+        "seo_description": "Our model makes Indiana +1.5 vs a market line of +2. See the best available spread, 49.4% cover probability, matchup stats, and our full Indiana-BYU analysis."
       },
       "html_path": "indiana_hoosiers_at_byu_cougars.html",
       "source_audit_path": "indiana_hoosiers_at_byu_cougars.sources.json"
@@ -127,12 +127,12 @@
       "opp_name": "Tennessee Volunteers",
       "opp_short": "Tennessee",
       "model_prediction": 1.5,
-      "market_line": 4.5,
+      "market_line": 4.0,
       "best_line": 4.5,
-      "best_price": "-110",
-      "best_book": "FanDuel",
+      "best_price": "-113",
+      "best_book": "BetRivers",
       "cover_probability": 0.57611632,
-      "edge": 0.05230679619047618,
+      "edge": 0.04559988807511739,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -156,7 +156,7 @@
         "x_caption": "iowa_hawkeyes_at_tennessee_volunteers_x_caption.txt",
         "seo_file": "iowa_hawkeyes_at_tennessee_volunteers_seo.txt",
         "seo_title": "Iowa vs Tennessee Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Iowa +1.5 vs a market line of +4.5. See the best available spread, 57.6% cover probability, matchup stats, and our full Iowa-Tennessee analysis."
+        "seo_description": "Our model makes Iowa +1.5 vs a market line of +4. See the best available spread, 57.6% cover probability, matchup stats, and our full Iowa-Tennessee analysis."
       },
       "html_path": "iowa_hawkeyes_at_tennessee_volunteers.html",
       "source_audit_path": "iowa_hawkeyes_at_tennessee_volunteers.sources.json"
@@ -179,13 +179,13 @@
       "bet_short": "Texas Tech",
       "opp_name": "Miami Hurricanes",
       "opp_short": "Miami",
-      "model_prediction": 4.5,
+      "model_prediction": 5.0,
       "market_line": 6.5,
       "best_line": 6.5,
-      "best_price": "-105",
-      "best_book": "Caesars",
-      "cover_probability": 0.54914135,
-      "edge": 0.03694622804878045,
+      "best_price": "100",
+      "best_book": "FanDuel",
+      "cover_probability": 0.54095401,
+      "edge": 0.040954009999999985,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -208,7 +208,7 @@
         "x_caption": "texas_tech_red_raiders_at_miami_hurricanes_x_caption.txt",
         "seo_file": "texas_tech_red_raiders_at_miami_hurricanes_seo.txt",
         "seo_title": "Texas Tech vs Miami Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Texas Tech +4.5 vs a market line of +6.5. See the best available spread, 54.9% cover probability, matchup stats, and our full Texas Tech-Miami analysis."
+        "seo_description": "Our model makes Texas Tech +5 vs a market line of +6.5. See the best available spread, 54.1% cover probability, matchup stats, and our full Texas Tech-Miami analysis."
       },
       "html_path": "texas_tech_red_raiders_at_miami_hurricanes.html",
       "source_audit_path": "texas_tech_red_raiders_at_miami_hurricanes.sources.json"
