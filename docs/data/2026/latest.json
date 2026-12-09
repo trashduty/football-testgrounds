@@ -1257,7 +1257,7 @@
     "prior_weight": 0,
     "power_pts": 5.4733,
     "off_pts": 7.6535,
-    "def_pts": -2.1803,
+    "def_pts": -2.1802,
     "power_rank": 33,
     "off_rank": 9,
     "def_rank": 96,
@@ -1439,7 +1439,7 @@
     "def_pass_epa_rank": 71,
     "def_rush_epa_rank": 97,
     "def_eckel_rate_rank": 128,
-    "power_change": -0.4919,
+    "power_change": -0.4918,
     "rank_change": -3
   },
   {
@@ -1946,7 +1946,7 @@
     "def_pass_epa_rank": 75,
     "def_rush_epa_rank": 110,
     "def_eckel_rate_rank": 108,
-    "power_change": 0.1631,
+    "power_change": 0.1632,
     "rank_change": 3
   },
   {
@@ -2414,7 +2414,7 @@
     "def_pass_epa_rank": 32,
     "def_rush_epa_rank": 11,
     "def_eckel_rate_rank": 15,
-    "power_change": -0.1039,
+    "power_change": -0.104,
     "rank_change": -1
   },
   {
@@ -3246,7 +3246,7 @@
     "prior_weight": 0,
     "power_pts": -2.0828,
     "off_pts": 0.9822,
-    "def_pts": -3.065,
+    "def_pts": -3.0649,
     "power_rank": 84,
     "off_rank": 65,
     "def_rank": 107,
@@ -3857,7 +3857,7 @@
     "def_pass_epa_rank": 114,
     "def_rush_epa_rank": 120,
     "def_eckel_rate_rank": 129,
-    "power_change": -0.0071,
+    "power_change": -0.007,
     "rank_change": 0
   },
   {
@@ -4052,7 +4052,7 @@
     "def_pass_epa_rank": 123,
     "def_rush_epa_rank": 103,
     "def_eckel_rate_rank": 111,
-    "power_change": -0.0144,
+    "power_change": -0.0143,
     "rank_change": -1
   },
   {
@@ -4403,7 +4403,7 @@
     "def_pass_epa_rank": 46,
     "def_rush_epa_rank": 78,
     "def_eckel_rate_rank": 13,
-    "power_change": -0.1157,
+    "power_change": -0.1158,
     "rank_change": -1
   },
   {
