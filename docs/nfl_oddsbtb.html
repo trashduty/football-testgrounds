@@ -700,7 +700,7 @@
 
       if (csvKey === 'model_prediction' || csvKey === 'market_line' || csvKey === 'best_line' || csvKey === 'lookahead_line' || csvKey.includes('_line')) {
         const numberValue = Number(value);
-        return Number.isFinite(numberValue) ? (csvKey === 'model_prediction' ? String(numberValue) : numberValue.toFixed(1)) : '';
+        return Number.isFinite(numberValue) ? numberValue.toFixed(1) : '';
       }
 
       if (csvKey === 'market_price' || csvKey === 'best_price' || csvKey.includes('_price')) {
