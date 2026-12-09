@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Indiana Hoosiers | +1.5 (-105) | DraftKings | 49.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| BYU Cougars | -1.5 (-110) | theScore Bet | 50.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Indiana Hoosiers | +1.5 (-104) | FanDuel | 50.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| BYU Cougars | -1.5 (-110) | theScore Bet | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Indiana Hoosiers visit the BYU Cougars at the home venue. We make **Indiana +1.5**, compared with a market line of +2.
+The Indiana Hoosiers visit the BYU Cougars at the home venue. We make **Indiana +1**, compared with a market line of +1.5.
 
-The best number we found is Indiana +1.5 at -105. We see a -1.8% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Indiana +1.5 at -104. We see a -0.6% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
