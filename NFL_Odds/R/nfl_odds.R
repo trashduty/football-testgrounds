@@ -97,7 +97,7 @@ get_odds_api <- function(sport = "americanfootball_nfl",
     rename(bookmaker_id = key_7, market = key_10, bookmaker = title, 
            last_update_api = last_update_9, last_update_markets = last_update_11) |> 
     filter(bookmaker_id %in% c("betmgm", "betrivers", "draftkings", "fanduel", 
-                               "espnbet", "fanatics", "williamhill_us")) |> 
+                               "espnbet", "fanatics", "williamhill_us", "circasports")) |> 
     mutate(
       commence_time_parsed = ymd_hms(commence_time, tz = "UTC"),
       commence_time_est = with_tz(commence_time_parsed, tzone = "America/New_York"),
@@ -186,11 +186,19 @@ api_spreads <- api_data |>
   filter(market=="spreads", is.finite(point), is.finite(price), abs(price)>=100) |>
   left_join(teams, by=c("name"="team_name")) |>
   transmute(week, game=paste0(away_abbr,"@",home_abbr), game_date_est,
-    game_time_est,last_update_api,bookmaker,team=team_abbr,team_logo_espn,
+    game_time_est,last_update_api,last_update_markets,bookmaker_id,bookmaker,team=team_abbr,team_logo_espn,
     opponent=if_else(team_abbr==home_abbr,away_abbr,home_abbr),
     spread=point,spread_price=price) |>
   filter(!is.na(team), !is.na(opponent))
+# Export Circa independently, preserving the original optimized blend,
+# displayed sportsbook market quote, and best-book methodology.
+circa_reference <- api_spreads |>
+  filter(bookmaker_id == "circasports") |>
+  group_by(week,game,team,game_date_est) |>
+  summarise(circa_line=if (n_distinct(spread)==1L) first(spread) else NA_real_,
+            circa_last_update=max(last_update_markets),.groups="drop")
 odds <- api_spreads |>
+  filter(bookmaker_id != "circasports") |>
   inner_join(model_raw, by=c("week","team","opponent")) |>
   mutate(median_spread_raw=median(spread), .by=c(week,game,team)) |>
   mutate(median_abs_spread_raw=median(abs(spread)), .by=c(week,game)) |>
@@ -225,4 +233,6 @@ summary <- odds |>
   select(week,game,team,team_logo_espn,game_date_est,game_time_est,model_prediction,
          market_line,market_price,cover_probability,edge,best_book,best_line,best_price,
          best_cover_probability,best_edge,last_update_api)
-write_csv(summary,"NFL_Odds/Data/spreads_odds.csv")
+summary <- summary |>
+  left_join(circa_reference, by=c("week","game","team","game_date_est"))
+write_csv(summary,"NFL_Odds/Data/spreads_odds.csv", na="")
