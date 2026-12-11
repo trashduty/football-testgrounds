@@ -196,7 +196,10 @@ circa_reference <- api_spreads |>
   filter(bookmaker_id == "circasports") |>
   group_by(week,game,team,game_date_est) |>
   summarise(circa_line=if (n_distinct(spread)==1L) first(spread) else NA_real_,
-            circa_last_update=max(last_update_markets),.groups="drop")
+            circa_price=if (n_distinct(spread)==1L && n_distinct(spread_price)==1L)
+              first(spread_price) else NA_real_,
+            circa_last_update=if (n_distinct(spread)==1L && all(!is.na(last_update_markets)))
+              max(last_update_markets) else NA_character_,.groups="drop")
 odds <- api_spreads |>
   filter(bookmaker_id != "circasports") |>
   inner_join(model_raw, by=c("week","team","opponent")) |>
