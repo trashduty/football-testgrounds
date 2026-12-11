@@ -67,7 +67,7 @@ These ranks are across unique FBS teams over each team's last 10 games. Eckel ra
 
 ## Best Bets Of The Week
 
-Our model found edges of at least 3% on **1 game** this week.
+Our model found edges of at least 3% on **2 games** this week.
 
 Want this same view for every matchup? Members get our projected line, cover probability, edge, and best available sportsbook price across the full CFB and NFL slate at btb-analytics.com/member-access.
 
@@ -144,7 +144,7 @@ These ranks are across unique FBS teams over each team's last 10 games. Eckel ra
 
 ## Best Bets Of The Week
 
-Our model found edges of at least 3% on **1 game** this week.
+Our model found edges of at least 3% on **2 games** this week.
 
 Want this same view for every matchup? Members get our projected line, cover probability, edge, and best available sportsbook price across the full CFB and NFL slate at btb-analytics.com/member-access.
 
@@ -160,14 +160,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Iowa Hawkeyes | +4.5 (-108) | FanDuel | 57.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Tennessee Volunteers | -4.5 (-108) | BetMGM | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Iowa Hawkeyes | +4.5 (-110) | FanDuel | 57.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Tennessee Volunteers | -4.5 (-105) | BetMGM | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Iowa Hawkeyes visit the Tennessee Volunteers at the home venue. We make **Iowa +1.5**, compared with a market line of +4.
 
-The best number we found is Iowa +4.5 at -108. We give Iowa a 57.6% chance to cover, which creates an 5.7% edge for us. That clears our 3% threshold, so Iowa is a bet.
+The best number we found is Iowa +4.5 at -110. We give Iowa a 57.6% chance to cover, which creates an 5.2% edge for us. That clears our 3% threshold, so Iowa is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -221,7 +221,7 @@ These ranks are across unique FBS teams over each team's last 10 games. Eckel ra
 
 ## Best Bets Of The Week
 
-Our model found edges of at least 3% on **1 game** this week.
+Our model found edges of at least 3% on **2 games** this week.
 
 Want this same view for every matchup? Members get our projected line, cover probability, edge, and best available sportsbook price across the full CFB and NFL slate at btb-analytics.com/member-access.
 
@@ -237,14 +237,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Tech Red Raiders | +7.0 (-105) | BetMGM | 54.1% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
-| Miami Hurricanes | -7.5 (+105) | theScore Bet | 43.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Tech Red Raiders | +6.5 (+105) | theScore Bet | 54.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Miami Hurricanes | -7.5 (+102) | FanDuel | 43.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Texas Tech Red Raiders visit the Miami Hurricanes at the home venue. We make **Texas Tech +5**, compared with a market line of +7.
 
-The best number we found is Texas Tech +7.0 at -105. We see a 2.9% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Texas Tech +6.5 at +105. We give Texas Tech a 54.1% chance to cover, which creates an 5.3% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -298,7 +298,7 @@ These ranks are across unique FBS teams over each team's last 10 games. Eckel ra
 
 ## Best Bets Of The Week
 
-Our model found edges of at least 3% on **1 game** this week.
+Our model found edges of at least 3% on **2 games** this week.
 
 Want this same view for every matchup? Members get our projected line, cover probability, edge, and best available sportsbook price across the full CFB and NFL slate at btb-analytics.com/member-access.
 
