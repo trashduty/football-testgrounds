@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T13:09:51.325262+00:00",
+  "generated_at_utc": "2026-12-12T13:09:02.881378+00:00",
   "season": 2026,
   "week": 16,
   "articles": [
@@ -73,13 +73,13 @@
       "bet_short": "Indiana",
       "opp_name": "BYU Cougars",
       "opp_short": "BYU",
-      "model_prediction": 1.5,
-      "market_line": 2.0,
+      "model_prediction": 1.0,
+      "market_line": 1.5,
       "best_line": 1.5,
       "best_price": "-105",
       "best_book": "DraftKings",
-      "cover_probability": 0.49410802,
-      "edge": -0.018087101951219542,
+      "cover_probability": 0.50402339,
+      "edge": -0.008171731951219563,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -103,7 +103,7 @@
         "x_caption": "indiana_hoosiers_at_byu_cougars_x_caption.txt",
         "seo_file": "indiana_hoosiers_at_byu_cougars_seo.txt",
         "seo_title": "Indiana vs BYU Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Indiana +1.5 vs a market line of +2. See the best available spread, 49.4% cover probability, matchup stats, and our full Indiana-BYU analysis."
+        "seo_description": "Our model makes Indiana +1 vs a market line of +1.5. See the best available spread, 50.4% cover probability, matchup stats, and our full Indiana-BYU analysis."
       },
       "html_path": "indiana_hoosiers_at_byu_cougars.html",
       "source_audit_path": "indiana_hoosiers_at_byu_cougars.sources.json"
@@ -130,7 +130,7 @@
       "market_line": 4.0,
       "best_line": 4.5,
       "best_price": "-110",
-      "best_book": "FanDuel",
+      "best_book": "BetMGM",
       "cover_probability": 0.57611632,
       "edge": 0.05230679619047618,
       "has_bet": true,
