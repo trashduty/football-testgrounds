@@ -7,7 +7,7 @@
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
 | Iowa Hawkeyes | +4.5 (-110) | BetMGM | 57.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Tennessee Volunteers | -4.5 (-108) | BetMGM | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Tennessee Volunteers | -4.5 (-105) | Fanatics | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
@@ -38,7 +38,7 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
 <td class="btb-better">#26</td>
-<td>#43</td>
+<td>#42</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>

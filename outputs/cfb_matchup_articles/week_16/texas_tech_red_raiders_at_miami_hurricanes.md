@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Tech Red Raiders | +6.5 (+105) | theScore Bet | 54.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Texas Tech Red Raiders | +6.5 (+100) | theScore Bet | 54.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 | Miami Hurricanes | -7.5 (+102) | FanDuel | 43.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Texas Tech Red Raiders visit the Miami Hurricanes at the home venue. We make **Texas Tech +5**, compared with a market line of +7.
 
-The best number we found is Texas Tech +6.5 at +105. We give Texas Tech a 54.1% chance to cover, which creates an 5.3% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
+The best number we found is Texas Tech +6.5 at +100. We give Texas Tech a 54.1% chance to cover, which creates an 4.1% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -33,12 +33,12 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <tr>
 <td class="btb-stat-name">Offensive Pass EPA Rank</td>
 <td>#45</td>
-<td class="btb-better">#5</td>
+<td class="btb-better">#6</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
 <td>#49</td>
-<td class="btb-better">#32</td>
+<td class="btb-better">#31</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>

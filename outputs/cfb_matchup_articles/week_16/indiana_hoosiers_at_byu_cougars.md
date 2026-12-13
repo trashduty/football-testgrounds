@@ -7,7 +7,7 @@
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
 | Indiana Hoosiers | +1.5 (-105) | DraftKings | 50.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| BYU Cougars | -1.5 (-110) | Caesars | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| BYU Cougars | -1.5 (-105) | theScore Bet | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
