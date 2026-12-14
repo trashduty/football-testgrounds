@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T13:08:40.096647+00:00",
+  "generated_at_utc": "2026-12-14T13:10:15.141025+00:00",
   "season": 2026,
   "week": 16,
   "articles": [
@@ -21,13 +21,13 @@
       "bet_short": "Boise State",
       "opp_name": "Texas Longhorns",
       "opp_short": "Texas",
-      "model_prediction": 19.5,
-      "market_line": 20.5,
-      "best_line": 20.5,
-      "best_price": "-106",
+      "model_prediction": 18.5,
+      "market_line": 18.5,
+      "best_line": 18.5,
+      "best_price": "-107",
       "best_book": "Caesars",
-      "cover_probability": 0.5253246,
-      "edge": 0.010761493203883532,
+      "cover_probability": 0.51418402,
+      "edge": -0.0027241925603864736,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -50,7 +50,7 @@
         "x_caption": "boise_state_broncos_at_texas_longhorns_x_caption.txt",
         "seo_file": "boise_state_broncos_at_texas_longhorns_seo.txt",
         "seo_title": "Boise State vs Texas Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Boise State +19.5 vs a market line of +20.5. See the best available spread, 52.5% cover probability, matchup stats, and our full Boise State-Texas analysis."
+        "seo_description": "Our model makes Boise State +18.5 vs a market line of +18.5. See the best available spread, 51.4% cover probability, matchup stats, and our full Boise State-Texas analysis."
       },
       "html_path": "boise_state_broncos_at_texas_longhorns.html",
       "source_audit_path": "boise_state_broncos_at_texas_longhorns.sources.json"
@@ -129,10 +129,10 @@
       "model_prediction": 1.5,
       "market_line": 4.0,
       "best_line": 4.5,
-      "best_price": "-110",
-      "best_book": "BetMGM",
+      "best_price": "-115",
+      "best_book": "theScore Bet",
       "cover_probability": 0.57611632,
-      "edge": 0.05230679619047618,
+      "edge": 0.041232599069767506,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
