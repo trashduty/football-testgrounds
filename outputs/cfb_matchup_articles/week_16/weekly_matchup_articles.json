@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T13:10:15.141025+00:00",
+  "generated_at_utc": "2026-12-15T13:10:41.428345+00:00",
   "season": 2026,
   "week": 16,
   "articles": [
@@ -67,19 +67,19 @@
       "home_logo": "http://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
       "away_id": 84,
       "home_id": 252,
-      "bet_id": 84,
-      "opp_id": 252,
-      "bet_name": "Indiana Hoosiers",
-      "bet_short": "Indiana",
-      "opp_name": "BYU Cougars",
-      "opp_short": "BYU",
-      "model_prediction": 1.0,
-      "market_line": 1.5,
-      "best_line": 1.5,
-      "best_price": "-105",
-      "best_book": "DraftKings",
-      "cover_probability": 0.50402339,
-      "edge": -0.008171731951219563,
+      "bet_id": 252,
+      "opp_id": 84,
+      "bet_name": "BYU Cougars",
+      "bet_short": "BYU",
+      "opp_name": "Indiana Hoosiers",
+      "opp_short": "Indiana",
+      "model_prediction": -0.5,
+      "market_line": -1.0,
+      "best_line": 1.0,
+      "best_price": "-110",
+      "best_book": "BetRivers",
+      "cover_probability": 0.51810758,
+      "edge": -0.005701943809523824,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -103,7 +103,7 @@
         "x_caption": "indiana_hoosiers_at_byu_cougars_x_caption.txt",
         "seo_file": "indiana_hoosiers_at_byu_cougars_seo.txt",
         "seo_title": "Indiana vs BYU Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Indiana +1 vs a market line of +1.5. See the best available spread, 50.4% cover probability, matchup stats, and our full Indiana-BYU analysis."
+        "seo_description": "Our model makes BYU -0.5 vs a market line of -1. See the best available spread, 51.8% cover probability, matchup stats, and our full Indiana-BYU analysis."
       },
       "html_path": "indiana_hoosiers_at_byu_cougars.html",
       "source_audit_path": "indiana_hoosiers_at_byu_cougars.sources.json"
@@ -127,12 +127,12 @@
       "opp_name": "Tennessee Volunteers",
       "opp_short": "Tennessee",
       "model_prediction": 1.5,
-      "market_line": 4.0,
+      "market_line": 4.5,
       "best_line": 4.5,
-      "best_price": "-115",
-      "best_book": "theScore Bet",
+      "best_price": "-106",
+      "best_book": "FanDuel",
       "cover_probability": 0.57611632,
-      "edge": 0.041232599069767506,
+      "edge": 0.06155321320388352,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -156,7 +156,7 @@
         "x_caption": "iowa_hawkeyes_at_tennessee_volunteers_x_caption.txt",
         "seo_file": "iowa_hawkeyes_at_tennessee_volunteers_seo.txt",
         "seo_title": "Iowa vs Tennessee Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Iowa +1.5 vs a market line of +4. See the best available spread, 57.6% cover probability, matchup stats, and our full Iowa-Tennessee analysis."
+        "seo_description": "Our model makes Iowa +1.5 vs a market line of +4.5. See the best available spread, 57.6% cover probability, matchup stats, and our full Iowa-Tennessee analysis."
       },
       "html_path": "iowa_hawkeyes_at_tennessee_volunteers.html",
       "source_audit_path": "iowa_hawkeyes_at_tennessee_volunteers.sources.json"
