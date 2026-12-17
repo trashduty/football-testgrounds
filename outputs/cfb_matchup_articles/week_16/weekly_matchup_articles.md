@@ -6,8 +6,8 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Boise State Broncos | +19.5 (-110) | theScore Bet | 52.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Texas Longhorns | -18.5 (-112) | DraftKings | 48.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Boise State Broncos | +19.5 (-110) | Fanatics | 52.9% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Longhorns | -19.5 (-106) | Caesars | 47.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
@@ -83,14 +83,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Indiana Hoosiers | +1.0 (-110) | BetMGM | 52.8% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| BYU Cougars | +1.5 (-110) | theScore Bet | 50.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Indiana Hoosiers | -1.5 (-102) | DraftKings | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| BYU Cougars | +1.5 (-113) | BetRivers | 50.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Indiana Hoosiers visit the BYU Cougars at the home venue. We make **Indiana -1**, compared with a market line of -1.5.
 
-The best number we found is Indiana +1.0 at -110. We see a 0.4% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Indiana -1.5 at -102. We see a -1.4% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -160,14 +160,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Iowa Hawkeyes | +4.5 (-105) | FanDuel | 57.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Tennessee Volunteers | -4.5 (-110) | BetMGM | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Iowa Hawkeyes | +3.5 (+100) | theScore Bet | 55.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Tennessee Volunteers | -4.5 (-105) | DraftKings | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Iowa Hawkeyes visit the Tennessee Volunteers at the home venue. We make **Iowa +1.5**, compared with a market line of +4.5.
+The Iowa Hawkeyes visit the Tennessee Volunteers at the home venue. We make **Iowa +1.5**, compared with a market line of +4.
 
-The best number we found is Iowa +4.5 at -105. We give Iowa a 57.6% chance to cover, which creates an 6.4% edge for us. That clears our 3% threshold, so Iowa is a bet.
+The best number we found is Iowa +3.5 at +100. We give Iowa a 55.6% chance to cover, which creates an 5.6% edge for us. That clears our 3% threshold, so Iowa is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -237,14 +237,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Tech Red Raiders | +7.5 (-108) | Caesars | 56.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Miami Hurricanes | -7.5 (-105) | theScore Bet | 44.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Tech Red Raiders | +8.5 (-109) | Caesars | 56.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Miami Hurricanes | -8.5 (-105) | theScore Bet | 43.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Texas Tech Red Raiders visit the Miami Hurricanes at the home venue. We make **Texas Tech +5.5**, compared with a market line of +7.5.
+The Texas Tech Red Raiders visit the Miami Hurricanes at the home venue. We make **Texas Tech +6**, compared with a market line of +8.5.
 
-The best number we found is Texas Tech +7.5 at -108. We give Texas Tech a 56.1% chance to cover, which creates an 4.2% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
+The best number we found is Texas Tech +8.5 at -109. We give Texas Tech a 56.8% chance to cover, which creates an 4.6% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
