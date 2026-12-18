@@ -1,9 +1,6 @@
 name: BTB X Historical Impressions
 
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/x-historical-impressions.yml]
   workflow_dispatch:
     inputs:
       max_posts:
@@ -25,7 +22,6 @@ concurrency:
 
 jobs:
   collect:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run BTB historical impressions once (5000 authorized reads)'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -36,7 +32,7 @@ jobs:
       - name: Collect public historical X metrics (no posting)
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          MAX_POSTS: ${{ inputs.max_posts || '5000' }}
+          MAX_POSTS: ${{ inputs.max_posts }}
         run: python -m x_growth.history --max-posts "$MAX_POSTS"
       - name: Upload historical report (public post metrics only)
         if: always()
