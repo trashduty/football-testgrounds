@@ -143,6 +143,7 @@ def report(rows, metadata, output):
         "", "Video views, where returned, are separate from post impressions; see summary.json and posts.csv.",
         "A completed search covers the available public archive for the query, not deleted or unavailable posts. Partial retrieval is not a two-year account average.",
     ]
+    lines.extend(["", "## API warnings", *[f"- {w}" for w in metadata.get("api_warnings", [])]])
     markdown = "\n".join(lines) + "\n"
     (output / "summary.md").write_text(markdown, encoding="utf-8")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -150,7 +151,7 @@ def report(rows, metadata, output):
             f.write(markdown)
     print(markdown)
 
-def collect(token, limit, output=OUT):
+def collect(token, limit, output=OUT, resume_from=None):
     captured = datetime.now(timezone.utc).replace(microsecond=0)
     end = captured - timedelta(seconds=30)
     local = end.astimezone(ZONE)
@@ -166,6 +167,25 @@ def collect(token, limit, output=OUT):
     }
     posts = {}
     returned = 0
+    warnings = []
+    original_start, original_end = params["start_time"], params["end_time"]
+    if resume_from:
+        previous = json.loads((resume_from / "summary.json").read_text(encoding="utf-8"))
+        if previous["handle"] != HANDLE or not previous["earliest_post"]:
+            raise RuntimeError("Invalid prior report for continuation.")
+        original_start, original_end = previous["start_time"], previous["end_time"]
+        params["start_time"] = original_start
+        # Overlap the boundary by one second so same-timestamp posts are not lost.
+        boundary = datetime.fromisoformat(previous["earliest_post"].replace("Z", "+00:00"))
+        params["end_time"] = iso(boundary + timedelta(seconds=1))
+        returned = previous["returned_posts"]
+        warnings.append("Prior page reported API errors; available posts were preserved.")
+        with (resume_from / "posts.csv").open(encoding="utf-8", newline="") as f:
+            for record in csv.DictReader(f):
+                for key in (*METRICS, "video_view_count"):
+                    record[key] = int(record[key]) if record[key] != "" else None
+                record["age_days"] = float(record["age_days"])
+                posts[record["post_id"]] = record
     next_token = None
     tokens = set()
     status = "partial (unknown)"
@@ -192,12 +212,18 @@ def collect(token, limit, output=OUT):
                 if record is not None:
                     posts[post["id"]] = record
             if payload.get("errors"):
-                status = "partial (API returned errors)"
-                break
+                errors = payload["errors"]
+                labels = sorted({str(e.get("title", "unspecified")).replace("\n", " ")[:120] +
+                                 " [" + str(e.get("resource_type", "unspecified"))[:60] + "]"
+                                 for e in errors if isinstance(e, dict)})
+                warnings.append(f"Page returned {len(errors)} API warning(s): " + ", ".join(labels))
+                if not data:
+                    status = "partial (API returned errors and no posts)"
+                    break
             next_token = payload.get("meta", {}).get("next_token")
             print(f"Retrieved {returned} posts; unique authored non-reposts: {len(posts)}", flush=True)
             if not next_token:
-                status = "complete (archive pagination exhausted)"
+                status = "complete (archive pagination exhausted)" if not warnings else "complete pagination (API warnings; coverage not guaranteed)"
                 break
             if next_token in tokens:
                 status = "partial (repeated pagination token)"
@@ -209,7 +235,7 @@ def collect(token, limit, output=OUT):
         status = f"partial ({exc})"
     finally:
         report(list(posts.values()), {
-            "handle": HANDLE, "start_time": params["start_time"], "end_time": params["end_time"],
+            "handle": HANDLE, "start_time": original_start, "end_time": original_end, "api_warnings": warnings,
             "captured_at": iso(captured), "status": status, "returned_posts": returned, "post_read_limit": limit,
         }, output)
     if not status.startswith("complete"):
@@ -218,8 +244,9 @@ def collect(token, limit, output=OUT):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--max-posts", type=int, choices=(2000, 5000, 10000), required=True)
+    p.add_argument("--resume-from", type=Path)
     args = p.parse_args()
     token = os.environ.get("X_BEARER_TOKEN")
     if not token:
         raise SystemExit("X_BEARER_TOKEN is missing.")
-    collect(token, args.max_posts)
+    collect(token, args.max_posts, resume_from=args.resume_from)
