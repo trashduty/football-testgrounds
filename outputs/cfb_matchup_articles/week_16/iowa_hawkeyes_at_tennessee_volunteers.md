@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Iowa Hawkeyes | +3.5 (+100) | theScore Bet | 55.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Tennessee Volunteers | -4.5 (-105) | DraftKings | 42.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Iowa Hawkeyes | +3.5 (-104) | FanDuel | 55.6% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Tennessee Volunteers | -3.5 (-115) | theScore Bet | 44.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Iowa Hawkeyes visit the Tennessee Volunteers at the home venue. We make **Iowa +1.5**, compared with a market line of +4.
 
-The best number we found is Iowa +3.5 at +100. We give Iowa a 55.6% chance to cover, which creates an 5.6% edge for us. That clears our 3% threshold, so Iowa is a bet.
+The best number we found is Iowa +3.5 at -104. We give Iowa a 55.6% chance to cover, which creates an 4.6% edge for us. That clears our 3% threshold, so Iowa is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
