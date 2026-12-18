@@ -1,6 +1,9 @@
 name: BTB X Historical Impressions
 
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/x-historical-impressions.yml]
   workflow_dispatch:
     inputs:
       max_posts:
@@ -15,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: btb-x-historical-impressions
@@ -22,6 +26,7 @@ concurrency:
 
 jobs:
   collect:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Continue BTB historical impressions within original 5000 read cap'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,11 +34,25 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - name: Restore first report
+        if: github.event_name == 'push'
+        uses: actions/download-artifact@v4
+        with:
+          name: btb-x-history
+          path: prior-report
+          repository: trashduty/football-testgrounds
+          run-id: '50195560305'
+          github-token: ${{ github.token }}
       - name: Collect public historical X metrics (no posting)
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          MAX_POSTS: ${{ inputs.max_posts }}
-        run: python -m x_growth.history --max-posts "$MAX_POSTS"
+          MAX_POSTS: ${{ inputs.max_posts || '5000' }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            python -m x_growth.history --max-posts "$MAX_POSTS" --resume-from prior-report
+          else
+            python -m x_growth.history --max-posts "$MAX_POSTS"
+          fi
       - name: Upload historical report (public post metrics only)
         if: always()
         uses: actions/upload-artifact@v4
