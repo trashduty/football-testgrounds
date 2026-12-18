@@ -35,7 +35,7 @@
     "def_pass_epa_rank": 14,
     "def_rush_epa_rank": 28,
     "def_eckel_rate_rank": 8,
-    "power_change": -0.0313,
+    "power_change": -0.0312,
     "rank_change": 0
   },
   {
@@ -737,7 +737,7 @@
     "def_pass_epa_rank": 48,
     "def_rush_epa_rank": 17,
     "def_eckel_rate_rank": 40,
-    "power_change": -0.0202,
+    "power_change": -0.0201,
     "rank_change": 0
   },
   {
@@ -982,7 +982,7 @@
     "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
     "games": 12,
     "prior_weight": 0,
-    "power_pts": 6.4191,
+    "power_pts": 6.4192,
     "off_pts": 5.4556,
     "def_pts": 0.9636,
     "power_rank": 26,
@@ -1556,7 +1556,7 @@
     "def_pass_epa_rank": 123,
     "def_rush_epa_rank": 110,
     "def_eckel_rate_rank": 133,
-    "power_change": -0.0193,
+    "power_change": -0.0192,
     "rank_change": 0
   },
   {
@@ -2114,7 +2114,7 @@
     "games": 12,
     "prior_weight": 0,
     "power_pts": 2.882,
-    "off_pts": 1.989,
+    "off_pts": 1.9891,
     "def_pts": 0.8929,
     "power_rank": 55,
     "off_rank": 51,
@@ -2453,7 +2453,7 @@
     "def_pass_epa_rank": 135,
     "def_rush_epa_rank": 91,
     "def_eckel_rate_rank": 129,
-    "power_change": -0.8679,
+    "power_change": -0.8678,
     "rank_change": -3
   },
   {
@@ -3311,7 +3311,7 @@
     "def_pass_epa_rank": 90,
     "def_rush_epa_rank": 37,
     "def_eckel_rate_rank": 51,
-    "power_change": 0.0394,
+    "power_change": 0.0393,
     "rank_change": 0
   },
   {
@@ -4247,7 +4247,7 @@
     "def_pass_epa_rank": 60,
     "def_rush_epa_rank": 72,
     "def_eckel_rate_rank": 24,
-    "power_change": 0.024,
+    "power_change": 0.0239,
     "rank_change": 0
   },
   {
@@ -4403,7 +4403,7 @@
     "def_pass_epa_rank": 43,
     "def_rush_epa_rank": 118,
     "def_eckel_rate_rank": 93,
-    "power_change": 0.0224,
+    "power_change": 0.0223,
     "rank_change": 0
   },
   {
@@ -4650,7 +4650,7 @@
     "prior_weight": 0,
     "power_pts": -7.968,
     "off_pts": -4.5648,
-    "def_pts": -3.4032,
+    "def_pts": -3.4031,
     "power_rank": 120,
     "off_rank": 113,
     "def_rank": 112,
@@ -5079,7 +5079,7 @@
     "prior_weight": 0,
     "power_pts": -10.487,
     "off_pts": -4.0694,
-    "def_pts": -6.4176,
+    "def_pts": -6.4175,
     "power_rank": 131,
     "off_rank": 104,
     "def_rank": 125,
@@ -5144,7 +5144,7 @@
     "def_pass_epa_rank": 86,
     "def_rush_epa_rank": 77,
     "def_eckel_rate_rank": 84,
-    "power_change": 0.0358,
+    "power_change": 0.0357,
     "rank_change": 0
   },
   {
