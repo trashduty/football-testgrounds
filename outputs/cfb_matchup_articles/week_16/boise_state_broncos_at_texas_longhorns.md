@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Boise State Broncos | +17.5 (-105) | theScore Bet | 51.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Texas Longhorns | -17.5 (-110) | Fanatics | 48.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Boise State Broncos | +17.5 (-106) | Caesars | 51.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Longhorns | -17.5 (-109) | BetRivers | 48.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Boise State Broncos visit the Texas Longhorns at the home venue. We make **Boise State +17.5**, compared with a market line of +17.5.
 
-The best number we found is Boise State +17.5 at -105. We see a 0.5% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Boise State +17.5 at -106. We see a 0.3% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Tech Red Raiders | +7.0 (-104) | Caesars | 54.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Miami Hurricanes | -7.5 (+100) | FanDuel | 43.3% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Tech Red Raiders | +7.5 (-106) | FanDuel | 56.1% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Miami Hurricanes | -7.5 (-105) | theScore Bet | 44.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Texas Tech Red Raiders visit the Miami Hurricanes at the home venue. We make **Texas Tech +5**, compared with a market line of +7.
+The Texas Tech Red Raiders visit the Miami Hurricanes at the home venue. We make **Texas Tech +5.5**, compared with a market line of +7.5.
 
-The best number we found is Texas Tech +7.0 at -104. We give Texas Tech a 54.1% chance to cover, which creates an 3.1% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
+The best number we found is Texas Tech +7.5 at -106. We give Texas Tech a 56.1% chance to cover, which creates an 4.7% edge for us. That clears our 3% threshold, so Texas Tech is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
