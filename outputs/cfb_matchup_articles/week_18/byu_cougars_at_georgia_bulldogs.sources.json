@@ -1,0 +1,27 @@
+{
+  "game": "BYU Cougars@Georgia Bulldogs",
+  "season": 2027,
+  "week": 18,
+  "generated_at_utc": "2026-12-22T13:07:55.747012+00:00",
+  "model_prediction": -17.5,
+  "market_line": -17.5,
+  "best_line": -17.5,
+  "best_price": "100",
+  "best_book": "FanDuel",
+  "cover_probability": 0.48664333,
+  "edge": -0.013356670000000015,
+  "bet_short": "Georgia",
+  "guide_enrichment": {
+    "enabled": false,
+    "narrative": "",
+    "matchup_to_watch": "",
+    "guide_status": [
+      "No guide found for BYU Cougars. Expected PDF: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2027/BYU.pdf",
+      "No guide found for Georgia Bulldogs. Expected PDF: /home/runner/work/football-testgrounds/football-testgrounds/football-testgrounds/game_guides/2027/Georgia.pdf"
+    ],
+    "guide_extractions": [],
+    "matchup_angles": [],
+    "used_sources": [],
+    "model_context": {}
+  }
+}
