@@ -4,14 +4,13 @@
   "credits_estimated": 0,
   "games_tracked": 25,
   "closing_lines": 384,
-  "events": 69,
-  "latest_events": 6,
+  "events": 78,
+  "latest_events": 7,
   "errors": [],
   "cached_odds_only": true,
   "game_status_counts": {
     "missing_closing_market": 1,
-    "play_by_play_review": 2,
-    "ready": 21,
+    "ready": 23,
     "waiting_final": 1
   }
 }
