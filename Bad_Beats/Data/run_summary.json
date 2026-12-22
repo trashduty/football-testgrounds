@@ -1,10 +1,17 @@
 {
-  "start": "2026-12-17",
+  "start": "2026-12-16",
   "end": "2026-12-21",
-  "credits_estimated": 320,
-  "games_tracked": 24,
+  "credits_estimated": 0,
+  "games_tracked": 25,
   "closing_lines": 384,
-  "events": 8,
-  "latest_events": 1,
-  "errors": []
+  "events": 69,
+  "latest_events": 6,
+  "errors": [],
+  "cached_odds_only": true,
+  "game_status_counts": {
+    "missing_closing_market": 1,
+    "play_by_play_review": 2,
+    "ready": 21,
+    "waiting_final": 1
+  }
 }

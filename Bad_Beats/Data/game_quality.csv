@@ -1,25 +1,26 @@
 sport,game_id,season,week,kickoff_utc,home,away,completed,status,detail,spread_books,total_books,halftime_score,score_at_2min,final_score,event_count,last_odds_attempt_utc,checked_utc
-NFL,2026_15_SF_LAC,2026,15,2026-12-18T01:15:00Z,Los Angeles Chargers,San Francisco 49ers,1,play_by_play_review,score_decreased,8,8,,,21-31,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874405,2026,1,2026-12-18T16:00:00Z,Florida Atlantic,UConn,1,play_by_play_review,score_decreased,8,8,,,17-42,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874406,2026,1,2026-12-18T19:30:00Z,Alabama,Cincinnati,1,play_by_play_review,fourth_quarter_clock_reversed,8,8,,,37-27,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874295,2026,1,2026-12-19T01:00:00Z,BYU,Indiana,1,play_by_play_review,fourth_quarter_clock_reversed,8,8,,,31-21,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874296,2026,1,2026-12-19T17:00:00Z,Tennessee,Iowa,1,ready,,8,8,7-16,24-25,24-25,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874297,2026,1,2026-12-19T20:30:00Z,Texas,Boise State,1,ready,,8,8,24-0,44-18,44-18,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_SEA_PHI,2026,15,2026-12-19T22:00:00Z,Philadelphia Eagles,Seattle Seahawks,1,play_by_play_review,score_decreased,8,8,,,17-25,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874298,2026,1,2026-12-20T00:30:00Z,Miami,Texas Tech,1,play_by_play_review,fourth_quarter_clock_reversed,8,8,,,35-33,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_CHI_BUF,2026,15,2026-12-20T01:20:00Z,Buffalo Bills,Chicago Bears,1,play_by_play_review,fourth_quarter_clock_reversed,8,8,,,34-28,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_CIN_CAR,2026,15,2026-12-20T18:00:00Z,Carolina Panthers,Cincinnati Bengals,1,ready,,8,8,31-13,45-20,45-20,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_MIA_GB,2026,15,2026-12-20T18:00:00Z,Green Bay Packers,Miami Dolphins,1,ready,,8,8,14-7,28-7,28-7,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_JAX_HOU,2026,15,2026-12-20T18:00:00Z,Houston Texans,Jacksonville Jaguars,1,ready,,8,8,3-13,10-16,10-16,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_CLE_NYG,2026,15,2026-12-20T18:00:00Z,New York Giants,Cleveland Browns,1,play_by_play_review,score_decreased,8,8,,,21-13,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_BAL_PIT,2026,15,2026-12-20T18:00:00Z,Pittsburgh Steelers,Baltimore Ravens,1,ready,,8,8,10-7,13-10,13-13,8,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_NO_TB,2026,15,2026-12-20T18:00:00Z,Tampa Bay Buccaneers,New Orleans Saints,1,play_by_play_review,score_decreased,8,8,,,20-32,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_IND_TEN,2026,15,2026-12-20T18:00:00Z,Tennessee Titans,Indianapolis Colts,1,play_by_play_review,score_decreased,8,8,,,20-14,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_ATL_WAS,2026,15,2026-12-20T18:00:00Z,Washington Commanders,Atlanta Falcons,1,play_by_play_review,score_decreased,8,8,,,21-22,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_NYJ_ARI,2026,15,2026-12-20T21:05:00Z,Arizona Cardinals,New York Jets,1,ready,,8,8,0-17,14-35,14-35,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_DAL_LA,2026,15,2026-12-20T21:25:00Z,Los Angeles Rams,Dallas Cowboys,1,play_by_play_review,score_decreased,8,8,,,30-23,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_DEN_LV,2026,15,2026-12-20T21:25:00Z,Las Vegas Raiders,Denver Broncos,1,play_by_play_review,score_decreased,8,8,,,30-31,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_DET_MIN,2026,15,2026-12-21T01:20:00Z,Minnesota Vikings,Detroit Lions,1,ready,,8,8,10-10,24-27,24-27,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874407,2026,1,2026-12-21T16:00:00Z,Middle Tennessee,App State,1,ready,,8,8,7-31,10-45,10-45,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-CFB,401874408,2026,1,2026-12-21T19:30:00Z,Texas State,Western Michigan,1,play_by_play_review,fourth_quarter_clock_reversed,8,8,,,65-17,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
-NFL,2026_15_NE_KC,2026,15,2026-12-22T01:15:00Z,Kansas City Chiefs,New England Patriots,0,waiting_final,,8,8,,,,0,2026-12-22T01:56:51Z,2026-12-22T01:56:51Z
+CFB,401932016,2026,1,2026-12-17T00:30:00Z,Fresno State,South Alabama,1,missing_closing_market,"spreads,totals",0,0,,,38-7,0,,2026-12-22T02:09:51Z
+NFL,2026_15_SF_LAC,2026,15,2026-12-18T01:15:00Z,Los Angeles Chargers,San Francisco 49ers,1,ready,1 source adjustments logged,8,8,7-21,7-31,21-31,8,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874405,2026,1,2026-12-18T16:00:00Z,Florida Atlantic,UConn,1,ready,1 source adjustments logged,8,8,0-28,10-42,17-42,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874406,2026,1,2026-12-18T19:30:00Z,Alabama,Cincinnati,1,ready,2 source adjustments logged,8,8,13-3,34-20,37-27,23,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874295,2026,1,2026-12-19T01:00:00Z,BYU,Indiana,1,ready,1 source adjustments logged,8,8,28-14,31-21,31-21,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874296,2026,1,2026-12-19T17:00:00Z,Tennessee,Iowa,1,ready,,8,8,7-16,24-25,24-25,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874297,2026,1,2026-12-19T20:30:00Z,Texas,Boise State,1,ready,,8,8,24-0,44-18,44-18,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_SEA_PHI,2026,15,2026-12-19T22:00:00Z,Philadelphia Eagles,Seattle Seahawks,1,ready,1 source adjustments logged,8,8,10-6,17-22,17-25,8,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874298,2026,1,2026-12-20T00:30:00Z,Miami,Texas Tech,1,ready,3 source adjustments logged,8,8,14-3,17-20,35-33,14,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_CHI_BUF,2026,15,2026-12-20T01:20:00Z,Buffalo Bills,Chicago Bears,1,ready,2 source adjustments logged,8,8,9-14,31-28,34-28,8,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_CIN_CAR,2026,15,2026-12-20T18:00:00Z,Carolina Panthers,Cincinnati Bengals,1,ready,,8,8,31-13,45-20,45-20,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_MIA_GB,2026,15,2026-12-20T18:00:00Z,Green Bay Packers,Miami Dolphins,1,ready,,8,8,14-7,28-7,28-7,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_JAX_HOU,2026,15,2026-12-20T18:00:00Z,Houston Texans,Jacksonville Jaguars,1,ready,,8,8,3-13,10-16,10-16,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_CLE_NYG,2026,15,2026-12-20T18:00:00Z,New York Giants,Cleveland Browns,1,ready,1 source adjustments logged,8,8,0-10,21-10,21-13,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_BAL_PIT,2026,15,2026-12-20T18:00:00Z,Pittsburgh Steelers,Baltimore Ravens,1,ready,,8,8,10-7,13-10,13-13,8,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_NO_TB,2026,15,2026-12-20T18:00:00Z,Tampa Bay Buccaneers,New Orleans Saints,1,play_by_play_review,unresolved_late_score_correction,8,8,,,20-32,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_IND_TEN,2026,15,2026-12-20T18:00:00Z,Tennessee Titans,Indianapolis Colts,1,ready,1 source adjustments logged,8,8,20-7,20-14,20-14,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_ATL_WAS,2026,15,2026-12-20T18:00:00Z,Washington Commanders,Atlanta Falcons,1,play_by_play_review,unresolved_late_score_correction,8,8,,,21-22,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_NYJ_ARI,2026,15,2026-12-20T21:05:00Z,Arizona Cardinals,New York Jets,1,ready,,8,8,0-17,14-35,14-35,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_DAL_LA,2026,15,2026-12-20T21:25:00Z,Los Angeles Rams,Dallas Cowboys,1,ready,1 source adjustments logged,8,8,7-13,30-23,30-23,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_DEN_LV,2026,15,2026-12-20T21:25:00Z,Las Vegas Raiders,Denver Broncos,1,ready,2 source adjustments logged,8,8,20-17,30-24,30-31,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_DET_MIN,2026,15,2026-12-21T01:20:00Z,Minnesota Vikings,Detroit Lions,1,ready,,8,8,10-10,24-27,24-27,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874407,2026,1,2026-12-21T16:00:00Z,Middle Tennessee,App State,1,ready,,8,8,7-31,10-45,10-45,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+CFB,401874408,2026,1,2026-12-21T19:30:00Z,Texas State,Western Michigan,1,ready,2 source adjustments logged,8,8,37-7,65-17,65-17,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
+NFL,2026_15_NE_KC,2026,15,2026-12-22T01:15:00Z,Kansas City Chiefs,New England Patriots,0,waiting_final,,8,8,,,,0,2026-12-22T01:56:51Z,2026-12-22T02:09:51Z
