@@ -116,6 +116,29 @@ class TestTracker(unittest.TestCase):
     def test_unconfirmed_late_score_change(self):
         with self.assertRaisesRegex(ValueError,"unconfirmed_late_score_change"):
             detect(game(),base()+[Play("6",4,12,28,21,"Timeout",False,"no_play")],[line()])
+    def test_timeout_stale_score_before_extra_point(self):
+        plays=base()+[Play("6",4,110,28,20,"Touchdown",True,"run"),
+                      Play("7",4,110,28,14,"Timeout #2 at 01:50",False,"no_play"),
+                      Play("8",4,106,28,21,"Extra point is GOOD",True,"extra_point")]
+        audit=[]
+        rows,_,_=detect(game(),plays,[line()],audit)
+        self.assertEqual(rows[0]["play_id"],"8")
+        self.assertEqual(rows[0]["score_before"],"28-20")
+        self.assertIn("restored_confirmed_touchdown",[r["resolution"] for r in audit])
+    def test_timeout_stale_score_before_two_point_try(self):
+        g=game(28,22)
+        plays=base()+[Play("6",4,31,28,20,"Touchdown",True,"pass"),
+                      Play("7",4,31,28,14,"Timeout #1 at 00:31",False,"no_play"),
+                      Play("8",4,25,28,22,"TWO-POINT CONVERSION ATTEMPT SUCCEEDS",True,"pass")]
+        rows,_,_=detect(g,plays,[line()])
+        self.assertEqual(rows[0]["play_id"],"8")
+        self.assertEqual(rows[0]["score_before"],"28-20")
+    def test_unconfirmed_touchdown_timeout_still_review(self):
+        plays=base()+[Play("6",4,110,28,20,"Touchdown",True,"run"),
+                      Play("7",4,110,28,14,"Timeout #2 at 01:50",False,"no_play"),
+                      Play("8",4,10,28,21,"Score altered",True,"pass")]
+        with self.assertRaisesRegex(ValueError,"unresolved_late_score_correction"):
+            detect(game(),plays,[line()])
     def test_scoring_description_can_confirm_conversion(self):
         rows,_,_=detect(game(),base()+[Play("6",4,12,28,20,"Touchdown",True,"pass"),
                               Play("7",4,12,28,21,"Extra point is GOOD",False,"extra_point")],[line()])

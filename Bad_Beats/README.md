@@ -84,7 +84,8 @@ validation run using cached odds only. Data-only commits do not trigger it.
 - Pre-window score decreases remain recorded as source corrections, not as
   scoring events. Within the late window, a score regression is rejected unless
   the exact previous state is demonstrably restored on non-scoring neighboring
-  rows or an explicit replay overturn restores the exact pre-play score.
+  rows, a touchdown is independently confirmed by the subsequent conversion
+  despite a stale timeout row, or an explicit replay overturn restores the exact pre-play score.
   Late multi-team score jumps, jumps above eight points and unexplained score
   updates on non-scoring plays remain review-only.
 - Official CFBD quarter scores anchor halftime. Questionable NFL halftime

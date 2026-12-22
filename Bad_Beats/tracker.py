@@ -331,6 +331,26 @@ def settle_isolated_score_glitches(game, plays, diagnostics):
                 and nxt.seconds is not None and abs(cur.seconds-nxt.seconds)<=15):
             add_diagnostic(game,plays,i,"isolated_stale_score","restored_previous_score",diagnostics)
             fixed[i]=replace(cur,home=prev.home,away=prev.away)
+    # nflverse occasionally reports the pre-TD score on a timeout between
+    # a confirmed touchdown and its try. A subsequent PAT/two-point try
+    # proves the touchdown stood, so keep the TD and repair the timeout row.
+    for i in range(2,len(fixed)-1):
+        before,td,cur,nxt=fixed[i-2:i+2]
+        if not decreased(score_of(td),score_of(cur)): continue
+        delta=(td.home-before.home,td.away-before.away)
+        if delta not in ((6,0),(0,6)): continue
+        team=0 if delta[0] else 1
+        try_delta=(nxt.home-td.home,nxt.away-td.away)
+        is_try=bool(re.search(r"extra.point|two.point|2.point|point.after",nxt.play_type+" "+nxt.text,re.I))
+        if (td.scoring is True and "touchdown" in td.text.lower()
+                and cur.scoring is False and "timeout" in cur.text.lower()
+                and score_of(cur)==score_of(before)
+                and before.period==td.period==cur.period==nxt.period
+                and td.seconds is not None and cur.seconds is not None and nxt.seconds is not None
+                and abs(td.seconds-cur.seconds)<=1 and abs(cur.seconds-nxt.seconds)<=15
+                and is_try and try_delta[team] in (0,1,2) and try_delta[1-team]==0):
+            add_diagnostic(game,plays,i,"timeout_pre_touchdown_score","restored_confirmed_touchdown",diagnostics)
+            fixed[i]=replace(cur,home=td.home,away=td.away)
     # Explicitly overturned scoring excursion: the feed first reports a
     # score, then restores exactly the prior score near the same clock.
     # No inferred partial scores or non-replay decreases are altered.
