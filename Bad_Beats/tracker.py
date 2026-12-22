@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 UTC = timezone.utc
 ET = ZoneInfo("America/New_York")
@@ -70,6 +70,8 @@ class Play:
     home: int
     away: int
     text: str
+    scoring: bool | None = None
+    play_type: str = ""
 
 class ApiError(Exception): pass
 
@@ -247,13 +249,14 @@ def nfl_games(season,start,end):
 def nfl_plays(season,ids):
     import nflreadpy as nfl
     data=nfl.load_pbp(season)
-    cols=["game_id","play_id","qtr","quarter_seconds_remaining","total_home_score","total_away_score","desc"]
+    cols=["game_id","play_id","qtr","quarter_seconds_remaining","total_home_score","total_away_score","desc","sp","play_type"]
     rows=data.select(cols).filter(data["game_id"].is_in(list(ids))).sort(["game_id","play_id"]).to_dicts()
     out=defaultdict(list)
     for r in rows:
         if any(r[k] is None for k in ("qtr","total_home_score","total_away_score")): continue
         out[r["game_id"]].append(Play(str(r["play_id"]),int(r["qtr"]),r["quarter_seconds_remaining"],
-                                    int(r["total_home_score"]),int(r["total_away_score"]),r["desc"] or ""))
+                                    int(r["total_home_score"]),int(r["total_away_score"]),r["desc"] or "",
+                                    bool(r["sp"]) if r["sp"] is not None else None,r["play_type"] or ""))
     return out
 
 def cfb_plays(client,season,games):
@@ -279,7 +282,7 @@ def cfb_plays(client,season,games):
                 if norm(r["offense"])==norm(g.home): h,a=r["offenseScore"],r["defenseScore"]
                 elif norm(r["offense"])==norm(g.away): h,a=r["defenseScore"],r["offenseScore"]
                 else: continue
-                out[gid].append(Play(str(r["id"]),r["period"],s,h,a,r.get("playText") or ""))
+                out[gid].append(Play(str(r["id"]),r["period"],s,h,a,r.get("playText") or "",r.get("scoring"),r.get("playType") or ""))
     return out
 
 def outcome(market,line,score):
@@ -292,46 +295,163 @@ def classify(before,after):
             ("WIN","PUSH"):"win_to_push",("PUSH","WIN"):"push_to_win",
             ("LOSS","PUSH"):"loss_to_push",("PUSH","LOSS"):"push_to_loss"}[(before,after)]
 
-def timeline(game,plays):
+DIAGNOSTIC_FIELDS = ["sport","game_id","home","away","kind","resolution","play_id","period",
+                     "clock_seconds","score","play_type","scoring_flag","play_text",
+                     "previous_play_id","previous_clock","previous_score","previous_text",
+                     "next_play_id","next_clock","next_score","next_text"]
+
+def add_diagnostic(game, plays, i, kind, resolution, diagnostics):
+    p=plays[i]; before=plays[i-1] if i else None; after=plays[i+1] if i+1<len(plays) else None
+    def context(prefix, row):
+        return {prefix+"_play_id":row.id if row else "",
+                prefix+"_clock":row.seconds if row else "",
+                prefix+"_score":scorestr((row.home,row.away)) if row else "",
+                prefix+"_text":row.text if row else ""}
+    diagnostics.append(dict(sport=game.sport,game_id=game.game_id,home=game.home,away=game.away,
+        kind=kind,resolution=resolution,play_id=p.id,period=p.period,clock_seconds=p.seconds,
+        score=scorestr((p.home,p.away)),play_type=p.play_type,scoring_flag=p.scoring,play_text=p.text,
+        **context("previous",before),**context("next",after)))
+
+def score_of(p):
+    return p.home,p.away
+
+def decreased(old,new):
+    return any(b<a for a,b in zip(old,new))
+
+def settle_isolated_score_glitches(game, plays, diagnostics):
+    """Repair only a demonstrably isolated stale row, not a genuine scoring play."""
+    fixed=list(plays)
+    for i in range(1,len(fixed)-1):
+        prev,cur,nxt=fixed[i-1:i+2]
+        if not decreased(score_of(prev),score_of(cur)): continue
+        # A non-scoring row briefly reports a lower score; the next non-scoring
+        # row restores the precise previous score. Never infer a new score.
+        if (score_of(prev)==score_of(nxt) and cur.scoring is False and nxt.scoring is False
+                and prev.period==cur.period==nxt.period and cur.seconds is not None
+                and nxt.seconds is not None and abs(cur.seconds-nxt.seconds)<=15):
+            add_diagnostic(game,plays,i,"isolated_stale_score","restored_previous_score",diagnostics)
+            fixed[i]=replace(cur,home=prev.home,away=prev.away)
+    # Explicitly overturned scoring excursion: the feed first reports a
+    # score, then restores exactly the prior score near the same clock.
+    # No inferred partial scores or non-replay decreases are altered.
+    for i in range(2,len(fixed)):
+        cur=fixed[i]; peak=fixed[i-1]
+        if not decreased(score_of(peak),score_of(cur)): continue
+        j=i-1
+        while j>0 and score_of(fixed[j-1])==score_of(peak): j-=1
+        if j==0: continue
+        prior=fixed[j-1]; first=fixed[j]
+        description=" ".join(x.text for x in fixed[j:i+1]).lower()
+        explicit=bool(re.search(r"(ruling.*revers|overturn|touchdown.*nullif|no play)",description))
+        one_team=sum(a!=b for a,b in zip(score_of(prior),score_of(peak)))==1
+        if (score_of(cur)==score_of(prior) and one_team and first.scoring is True
+                and cur.scoring is False and explicit
+                and all(x.period==cur.period for x in fixed[j:i+1])
+                and cur.seconds is not None and first.seconds is not None
+                and abs(first.seconds-cur.seconds)<=30
+                and all(x.scoring is False for x in fixed[j+1:i])):
+            add_diagnostic(game,plays,i,"overturned_score","cancelled_explicit_replay_score",diagnostics)
+            for x in range(j,i):
+                fixed[x]=replace(fixed[x],home=prior.home,away=prior.away)
+    return fixed
+
+def timeline(game,plays,diagnostics=None):
+    diagnostics=[] if diagnostics is None else diagnostics
     if not plays: raise ValueError("missing_play_by_play")
     if len({p.id for p in plays})!=len(plays): raise ValueError("duplicate_play_ids")
     if any(p.period<b.period for b,p in zip(plays,plays[1:])): raise ValueError("period_order")
-    if (plays[-1].home,plays[-1].away)!=(game.final_home,game.final_away): raise ValueError("final_score_mismatch")
-    q4=[p for p in plays if p.period==4 and p.seconds is not None]
-    if not q4 or max(p.seconds for p in q4)<120 or min(p.seconds for p in q4)>120:
+    if (plays[-1].home,plays[-1].away)!=(game.final_home,game.final_away):
+        add_diagnostic(game,plays,len(plays)-1,"final_score_mismatch","review",diagnostics)
+        raise ValueError("final_score_mismatch")
+    plays=settle_isolated_score_glitches(game,plays,diagnostics)
+    q4=[(i,p) for i,p in enumerate(plays) if p.period==4 and p.seconds is not None]
+    if not q4 or max(p.seconds for _,p in q4)<120 or min(p.seconds for _,p in q4)>120:
         raise ValueError("incomplete_fourth_quarter_clock_coverage")
-    if any(p.seconds>prev.seconds for prev,p in zip(q4,q4[1:])): raise ValueError("fourth_quarter_clock_reversed")
+    if any(not 0<=p.seconds<=900 for _,p in q4): raise ValueError("invalid_fourth_quarter_clock")
     if not any(p.period<=2 for p in plays): raise ValueError("missing_first_half")
-    prior=(0,0); changes=[]; half=None; at_two=None; uncertain_two=False
+    first_inside=next(i for i,p in q4 if p.seconds<=120)
+    last_outside=max((i for i,p in q4 if p.seconds>120),default=-1)
+    # Corrected clocks can cross the 2:00 boundary more than once. Retain
+    # original play sequence. Events in that interval are review-only.
+    clock_boundary=last_outside>first_inside
+    for (j,prev),(i,p) in zip(q4,q4[1:]):
+        if p.seconds>prev.seconds:
+            add_diagnostic(game,plays,i,"clock_increase",
+                           "boundary_review" if prev.seconds<=120<p.seconds else "kept_provider_order",diagnostics)
+    half=None; changes=[]; prior=(0,0); at_two=None
+    uncertain_two=clock_boundary
     for i,p in enumerate(plays):
-        now=(p.home,p.away)
-        if now[0]<prior[0] or now[1]<prior[1]: raise ValueError("score_decreased")
+        now=score_of(p)
+        if min(now)<0:
+            add_diagnostic(game,plays,i,"negative_score","review",diagnostics)
+            raise ValueError("negative_score")
+        # Only the score immediately before the first <=2:00 play and
+        # subsequent scoring events determine the late-game markets.
+        next_known=next((x for x in plays[i+1:] if x.period!=p.period or x.seconds is not None),None) if p.period==4 and p.seconds is not None and p.seconds>120 and now!=prior else None
+        spans_boundary=(p.period==4 and p.seconds is not None and p.seconds>120
+                        and next_known is not None and next_known.period==4 and next_known.seconds<=120)
+        sensitive=(p.period>4 or (p.period==4 and (i>=first_inside or spans_boundary or
+                    (p.seconds is None and now!=prior and i>=first_inside-1))))
+        if decreased(prior,now):
+            add_diagnostic(game,plays,i,"score_decreased",
+                           "late_review" if sensitive else "pre_window_correction_retained",diagnostics)
+            if sensitive:
+                raise ValueError("unresolved_late_score_correction")
         if p.period<=2: half=now
-        if p.period<4 or (p.period==4 and p.seconds is not None and p.seconds>120): at_two=now
-        if now!=prior:
-            if p.period>=4 and p.seconds is None and p.period==4: raise ValueError("scoring_clock_missing")
-            # The recorded clock is typically play start. If a play starts
-            # before 2:00 but next event is inside, it may straddle the boundary.
-            next_play=plays[i+1] if i+1<len(plays) else None
-            boundary=(p.period==4 and p.seconds is not None and p.seconds>120
-                      and next_play is not None and next_play.period==4
-                      and next_play.seconds is not None and next_play.seconds<=120)
+        if i<first_inside: at_two=now
+        if now!=prior and p.period>=4:
+            if p.period==4 and p.seconds is None:
+                add_diagnostic(game,plays,i,"missing_scoring_clock","review",diagnostics)
+                raise ValueError("scoring_clock_missing")
+            in_clock_review=clock_boundary and first_inside<=i<=last_outside
+            boundary=spans_boundary or in_clock_review
             if boundary: uncertain_two=True
-            if p.period>4 or (p.period==4 and p.seconds is not None and p.seconds<=120) or boundary:
-                changes.append((p,prior,now,"OT" if p.period>4 else "BOUNDARY_REVIEW" if boundary else "Q4"))
+            window="OT" if p.period>4 else "BOUNDARY_REVIEW" if boundary else "Q4" if p.seconds<=120 else ""
+            if window:
+                dh,da=now[0]-prior[0],now[1]-prior[1]
+                # A simultaneous change for both teams or >8 points cannot
+                # safely identify a single scoring play from this feed.
+                # College OT still allows the normal 1–8 point increments.
+                # Retain source context rather than publishing a guessed play.
+                if (dh and da) or max(dh,da)>8:
+                    add_diagnostic(game,plays,i,"ambiguous_score_jump","review",diagnostics)
+                    raise ValueError("ambiguous_late_score_jump")
+                # Some feeds mark conversions as non-scoring, so look for
+                # an explicit scoring description too. An unexplained update
+                # on a non-scoring play may just be a delayed scoreboard fix.
+                description=(p.play_type+" "+p.text).lower()
+                scoring_text=bool(re.search(r"touchdown|field goal.*good|extra point.*good|pat.*good|two.point.*(good|success)|safety",description))
+                if p.scoring is False and not scoring_text:
+                    add_diagnostic(game,plays,i,"unconfirmed_score_change","review",diagnostics)
+                    raise ValueError("unconfirmed_late_score_change")
+                changes.append((p,prior,now,window))
+                add_diagnostic(game,plays,i,"late_score_change",window,diagnostics)
         prior=now
     if at_two is None: raise ValueError("missing_two_minute_baseline")
-    if game.half_home is not None and game.half_away is not None and half!=(game.half_home,game.half_away):
-        raise ValueError("halftime_score_mismatch")
+    # Halftime is contextual, not a prerequisite for grading a full-game market.
+    # Prefer independently provided quarter totals, and leave questionable NFL
+    # halftime states blank rather than blocking an otherwise reconciled game.
+    if game.half_home is not None and game.half_away is not None:
+        official_half=(game.half_home,game.half_away)
+        if half!=official_half:
+            last_half=max(i for i,p in enumerate(plays) if p.period<=2)
+            add_diagnostic(game,plays,last_half,"halftime_score_mismatch","used_official_quarter_scores",diagnostics)
+        half=official_half
+    else:
+        first_third=next((p for p in plays if p.period==3),None)
+        if first_third and first_third.scoring is False and score_of(first_third)!=half:
+            i=plays.index(first_third)
+            add_diagnostic(game,plays,i,"halftime_score_uncertain","left_blank",diagnostics)
+            half=None
     return half,None if uncertain_two else at_two,changes
 
 EVENT_FIELDS=["sport","game_id","season","week","kickoff_utc","home","away","book","market","line","reference_line",
               "snapshot_utc","snapshot_age_minutes","period","clock_seconds","window","play_id","play_text","halftime_score",
               "score_at_2min","score_before","score_after","final_score","outcome_before","outcome_after","final_outcome",
               "classification","losing_side","winning_side","final_margin","final_reversal","reversal_count"]
-def scorestr(score): return f"{score[0]}-{score[1]}" if score is not None else ""
-def detect(game,plays,lines):
-    half,at_two,changes=timeline(game,plays)
+def scorestr(score): return f"{int(score[0])}-{int(score[1])}" if score is not None else ""
+def detect(game,plays,lines,diagnostics=None):
+    half,at_two,changes=timeline(game,plays,diagnostics)
     refs=reference_lines(lines)
     events=[]
     for line in lines:
@@ -364,6 +484,7 @@ def main():
     parser.add_argument("--sport",choices=["NFL","CFB","both"],default="both")
     parser.add_argument("--max-credits",type=int,default=1500)
     parser.add_argument("--force-retry",action="store_true")
+    parser.add_argument("--cached-odds-only",action="store_true",help="Never call Odds API; reuse archived closing lines")
     parser.add_argument("--data-dir",type=Path,default=ROOT/"Data")
     args=parser.parse_args()
     now=datetime.now(UTC); today=now.astimezone(ET).date()
@@ -371,9 +492,10 @@ def main():
     if start>end or (end-start).days>370: parser.error("invalid date range")
     seasons=[args.season] if args.season else sorted({d.year-(d.month<=2) for d in (start,end)})
     client=Client(args.max_credits); aliases=cfb_aliases(); data=args.data_dir
-    lines=defaultdict(list); events=defaultdict(list); qa={}
+    lines=defaultdict(list); events=defaultdict(list); diagnostics=defaultdict(list); qa={}
     for r in read_csv(data/"closing_lines.csv"): lines[r["sport"],r["game_id"]].append(r)
     for r in read_csv(data/"bad_beat_events.csv"): events[r["sport"],r["game_id"]].append(r)
+    for r in read_csv(data/"play_by_play_diagnostics.csv"): diagnostics[r["sport"],r["game_id"]].append(r)
     for r in read_csv(data/"game_quality.csv"): qa[r["sport"],r["game_id"]]=r
     errors=[]
     for season in seasons:
@@ -394,7 +516,7 @@ def main():
                 last=previous.get("last_odds_attempt_utc","")
                 # Historical requests are immutable; incomplete games retry at most
                 # every 2 hours unless explicitly forced.
-                if len(reference_lines(lines[k]))<2 and (args.force_retry or not last or now-dt(last)>timedelta(hours=2)):
+                if not args.cached_odds_only and len(reference_lines(lines[k]))<2 and (args.force_retry or not last or now-dt(last)>timedelta(hours=2)):
                     last=iso(now)
                     lines[k], error=collect_lines(client,g,aliases,lines[k])
                     if error:
@@ -407,12 +529,16 @@ def main():
                     else: status="ready"
                     if refs:
                         try:
-                            detected,h,t=detect(g,pbp.get(g.game_id,[]),lines[k])
+                            diagnostics[k]=[]
+                            detected,h,t=detect(g,pbp.get(g.game_id,[]),lines[k],diagnostics[k])
                             events[k]=detected; half=scorestr(h); two=scorestr(t)
                             if any(float(r["snapshot_age_minutes"])>15 for r in refs.values()):
                                 status="stale_closing_snapshot" if status=="ready" else status
                             if any(r["window"]=="BOUNDARY_REVIEW" for r in detected):
                                 detail=(detail+"; " if detail else "")+"2:00 boundary review"
+                            corrections=sum(r["kind"] not in ("late_score_change",) for r in diagnostics[k])
+                            if corrections:
+                                detail=(detail+"; " if detail else "")+f"{corrections} source adjustments logged"
                         except ValueError as e:
                             status="play_by_play_review"; detail=str(e)
                             # Preserve previous validated events if a source transiently fails.
@@ -429,12 +555,15 @@ def main():
     write_csv(data/"closing_lines.csv",all_lines,LINE_FIELDS)
     write_csv(data/"bad_beat_events.csv",all_events,EVENT_FIELDS)
     write_csv(data/"game_quality.csv",sorted(qa.values(),key=lambda r:r["kickoff_utc"]),QA_FIELDS)
+    write_csv(data/"play_by_play_diagnostics.csv",[r for group in diagnostics.values() for r in group],DIAGNOSTIC_FIELDS)
     latest=[r for r in all_events if str(r["reference_line"])=="1" and str(r["final_reversal"])=="1" and r["window"]=="Q4"
             and qa[r["sport"],r["game_id"]]["status"]=="ready"
             and start<=dt(r["kickoff_utc"]).astimezone(ET).date()<=end]
     write_csv(data/"latest_bad_beats.csv",latest,EVENT_FIELDS)
     summary={"start":str(start),"end":str(end),"credits_estimated":client.credits,"games_tracked":len(qa),
-             "closing_lines":len(all_lines),"events":len(all_events),"latest_events":len(latest),"errors":errors}
+             "closing_lines":len(all_lines),"events":len(all_events),"latest_events":len(latest),"errors":errors,
+             "cached_odds_only":args.cached_odds_only,
+             "game_status_counts":{status:sum(r["status"]==status for r in qa.values()) for status in sorted({r["status"] for r in qa.values()})}}
     (data/"run_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,indent=2))
     return 1 if errors else 0

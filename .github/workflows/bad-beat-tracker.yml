@@ -23,12 +23,22 @@ on:
         description: Odds API credits allowed for this run (estimate, includes retries)
         type: number
         default: 1500
+      cached_odds_only:
+        description: Reprocess saved closing lines without any Odds API calls
+        type: boolean
+        default: false
       force_retry:
         description: Retry missing odds immediately, ignoring the cooldown
         type: boolean
         default: false
   schedule:
     - cron: '12,42 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'Bad_Beats/tracker.py'
+      - 'Bad_Beats/tests/**'
+      - '.github/workflows/bad-beat-tracker.yml'
   pull_request:
     paths:
       - 'Bad_Beats/**'
@@ -52,7 +62,7 @@ jobs:
       - run: python -m unittest discover -s Bad_Beats/tests -v
   track:
     needs: tests
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.BAD_BEAT_AUTO_ENABLED == 'true')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'schedule' && vars.BAD_BEAT_AUTO_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -76,13 +86,20 @@ jobs:
           SPORT: ${{ inputs.sport || 'both' }}
           MAX_CREDITS: ${{ inputs.max_credits || 1500 }}
           FORCE_RETRY: ${{ inputs.force_retry }}
+          CACHED_ODDS_ONLY: ${{ github.event_name == 'push' || inputs.cached_odds_only }}
         shell: bash
         run: |
+          # A code change on main validates the recent slate with saved odds only.
+          # Include the Thursday game even when the fix lands on Monday.
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            START="$(TZ=America/New_York date -d '5 days ago' +%F)"
+          fi
           args=(--sport "$SPORT" --max-credits "$MAX_CREDITS")
           [[ -z "$START" ]] || args+=(--start "$START")
           [[ -z "$END" ]] || args+=(--end "$END")
           [[ -z "$SEASON" ]] || args+=(--season "$SEASON")
           [[ "$FORCE_RETRY" != "true" ]] || args+=(--force-retry)
+          [[ "$CACHED_ODDS_ONLY" != "true" ]] || args+=(--cached-odds-only)
           python Bad_Beats/tracker.py "${args[@]}"
       - name: Persist data including partial results
         if: always() && steps.tracker.outcome != 'skipped'

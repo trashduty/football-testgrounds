@@ -36,7 +36,7 @@ class TestTracker(unittest.TestCase):
         self.assertEqual(rows[-1]["reversal_count"],2)
     def test_ot(self):
         g=Game(**{**game(35,28).__dict__,"half_home":21,"half_away":10})
-        rows,_,_=detect(g,base()+[play(6,4,10,28,28),play(7,5,0,35,28)],[line("spreads",-3)])
+        rows,_,_=detect(g,base()+[play(6,4,90,28,21),play(7,4,10,28,28),play(8,5,0,35,28)],[line("spreads",-3)])
         self.assertEqual([r["window"] for r in rows],["Q4","OT"])
         self.assertEqual(rows[0]["final_reversal"],0)
     def test_boundary(self):
@@ -67,4 +67,62 @@ class TestTracker(unittest.TestCase):
         rows,error=collect_lines(stub,game(),{},[line()])
         self.assertEqual(len(rows),1)
         self.assertEqual(error,"unavailable")
+    def test_early_score_correction_does_not_block_late(self):
+        plays=base()[:2]+[play("replay",3,600,21,9)]+base()[2:]+[play(6,4,18,28,21)]
+        audit=[]
+        rows,half,two=detect(game(),plays,[line()],audit)
+        self.assertEqual((half,two),((21,10),(28,14)))
+        self.assertEqual(rows[0]["classification"],"win_to_loss")
+        self.assertIn("pre_window_correction_retained",[r["resolution"] for r in audit])
+    def test_clock_increase_before_two_minutes(self):
+        plays=base()[:4]+[play("a",4,405,28,14),play("b",4,415,28,14)]+base()[4:]+[play(6,4,18,28,21)]
+        audit=[]
+        rows,_,two=detect(game(),plays,[line()],audit)
+        self.assertEqual(two,(28,14))
+        self.assertEqual(rows[0]["window"],"Q4")
+        self.assertIn("kept_provider_order",[r["resolution"] for r in audit])
+    def test_clock_crosses_boundary_backward(self):
+        plays=base()[:-1]+[play(5,4,119,28,21),play(6,4,123,28,21),play(7,4,105,28,21)]
+        rows,_,two=detect(game(),plays,[line()])
+        self.assertEqual(rows[0]["window"],"BOUNDARY_REVIEW")
+        self.assertIsNone(two)
+    def test_clock_adjustment_within_two_minutes(self):
+        rows,_,two=detect(game(),base()+[play(6,4,95,28,14),play(7,4,99,28,14),play(8,4,18,28,21)],[line()])
+        self.assertEqual(rows[0]["window"],"Q4")
+        self.assertEqual(two,(28,14))
+    def test_late_unresolved_decrease_remains_review(self):
+        plays=base()+[play(6,4,90,28,21),play(7,4,70,28,14),play(8,4,10,28,21)]
+        with self.assertRaisesRegex(ValueError,"unresolved_late_score_correction"):
+            detect(game(),plays,[line()])
+    def test_isolated_non_scoring_stale_row(self):
+        plays=base()+[Play("6",4,85,28,10,"timeout",False,"no_play"),
+                      Play("7",4,80,28,14,"incomplete pass",False,"pass"),play(8,4,10,28,21)]
+        audit=[]
+        rows,_,_=detect(game(),plays,[line()],audit)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["play_id"],"8")
+        self.assertIn("restored_previous_score",[r["resolution"] for r in audit])
+    def test_explicit_overturned_score_not_counted(self):
+        plays=base()+[Play("6",4,90,28,21,"Touchdown",True,"pass"),
+                      Play("7",4,90,28,14,"Replay ruling was reversed",False,"no_play"),
+                      Play("8",4,10,28,21,"Touchdown",True,"pass")]
+        rows,_,_=detect(game(),plays,[line()])
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["play_id"],"8")
+    def test_ambiguous_late_score_jump_rejected(self):
+        plays=base()+[play(6,4,10,35,21)]
+        with self.assertRaisesRegex(ValueError,"ambiguous_late_score_jump"):
+            detect(game(35,21),plays,[line()])
+    def test_unconfirmed_late_score_change(self):
+        with self.assertRaisesRegex(ValueError,"unconfirmed_late_score_change"):
+            detect(game(),base()+[Play("6",4,12,28,21,"Timeout",False,"no_play")],[line()])
+    def test_scoring_description_can_confirm_conversion(self):
+        rows,_,_=detect(game(),base()+[Play("6",4,12,28,20,"Touchdown",True,"pass"),
+                              Play("7",4,12,28,21,"Extra point is GOOD",False,"extra_point")],[line()])
+        self.assertEqual(rows[0]["play_id"],"7")
+    def test_official_halftime_is_context_not_blocker(self):
+        g=Game(**{**game().__dict__,"half_home":20,"half_away":10})
+        rows,half,_=detect(g,base()+[play(6,4,10,28,21)],[line()])
+        self.assertEqual(half,(20,10))
+        self.assertEqual(len(rows),1)
 if __name__=="__main__": unittest.main()

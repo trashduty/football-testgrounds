@@ -6,17 +6,22 @@ NFL schedules and play-by-play come from nflverse through nflreadpy; college
 games and plays come directly from the same CFBD API used by cfbfastR.
 
 ## First real-data pilot (manual)
+
+Code changes to the tracker, tests or workflow on main also trigger a five-day
+validation run using cached odds only. Data-only commits do not trigger it.
 1. GitHub → Actions → **BTB Bad Beat Tracker** → Run workflow.
 2. Choose the default branch, sport = both, start = 2026-12-17,
    end = 2026-12-21, season = 2026, max credits = 1500.
    Change dates if testing a different slate. This is a spending limit, not
    an expected charge; only unique timestamp requests and retries cost credits.
-3. Open the artifact `btb-bad-beat-results` or inspect `Bad_Beats/Data/`.
+3. For a correction-only rerun, check **cached_odds_only** to guarantee zero Odds API calls.
+   Missing markets remain flagged; do not use this option for a new date range.
+4. Open the artifact `btb-bad-beat-results` or inspect `Bad_Beats/Data/`.
    Inspect game_quality.csv (particularly missing and review rows) and manually
    verify representative reversals against independent box scores and odds.
-4. For backfill, run one week at a time with explicit start/end/season and enough
+5. For backfill, run one week at a time with explicit start/end/season and enough
    credits. Existing closing rows and events are upserted, not appended blindly.
-5. After satisfactory live validation, enable the schedule via Settings →
+6. After satisfactory live validation, enable the schedule via Settings →
    Secrets and variables → Actions → Variables, new repository variable
    `BAD_BEAT_AUTO_ENABLED` = `true`. Runs twice hourly at :12 and :42 UTC,
    including bowl/playoff weeks. GitHub schedules can be delayed. The rolling
@@ -55,7 +60,9 @@ games and plays come directly from the same CFBD API used by cfbfastR.
 - latest_bad_beats.csv: reference-book final-outcome reversals in regulation Q4
   in requested date range, only when both markets and validated PBP are present.
   Includes push transitions; classification explicitly distinguishes them.
-- run_summary.json: coverage counts, API credit estimate and errors.
+- play_by_play_diagnostics.csv: source play, clock, score, text and neighboring
+  plays for every correction/reversal investigated.
+- run_summary.json: coverage counts, status breakdown, API credit estimate and errors.
 - Scores are stored home-away. WIN/LOSS/PUSH is home ATS or Over result.
   Negative final_margin means home ATS/Over lost; positive means won.
   A single matchup can have both a spread and a total event.
@@ -70,10 +77,21 @@ games and plays come directly from the same CFBD API used by cfbfastR.
   leave the two-minute score blank, and exclude it from primary output.
 - OT changes are separate (window=OT); regulation results that reverse again
   in overtime remain in the event ledger but are not final reversals.
-- Duplicate play IDs, inconsistent periods/clocks, decreasing scores, missing
-  Q4 coverage and final-score mismatch are rejected for manual review; CFBD
-  halftime is cross-checked against the official first two quarter scores.
-  Missing/ambiguous team or game matches are never guessed.
+- Duplicate play IDs, invalid period order, missing Q4 coverage and final-score
+  mismatch remain hard validation failures. Valid source sequences are never
+  sorted by clock. Clock increases are logged rather than rejecting an entire
+  game; scoring changes during a clock reset across 2:00 are review-only.
+- Pre-window score decreases remain recorded as source corrections, not as
+  scoring events. Within the late window, a score regression is rejected unless
+  the exact previous state is demonstrably restored on non-scoring neighboring
+  rows or an explicit replay overturn restores the exact pre-play score.
+  Late multi-team score jumps, jumps above eight points and unexplained score
+  updates on non-scoring plays remain review-only.
+- Official CFBD quarter scores anchor halftime. Questionable NFL halftime
+  scores may be blank because halftime is contextual, not a requirement for
+  full-game grading. Missing/ambiguous game matches are never guessed.
+- A diagnostic file stores the original play and its neighbors, so remaining
+  problems can be investigated from GitHub without downloading raw season data.
 - An unavailable source can delay results; previous validated events are
   retained in the master ledger but excluded from latest output if current
   game status is not ready. The workflow reports errors while keeping partial
@@ -92,4 +110,5 @@ python Bad_Beats/tracker.py --start 2026-12-17 --end 2026-12-21 --season 2026 --
 Set keys in your environment, not files. `--data-dir` can isolate a dry-run
 output directory (live odds still consume credits). `--force-retry` bypasses
 cooldown for explicitly retried incomplete markets. For complete lines, use
-a separate data-dir to requote independently. 
+a separate data-dir to requote independently. Use `--cached-odds-only` for
+a guaranteed zero-Odds-API-call rerun. 
