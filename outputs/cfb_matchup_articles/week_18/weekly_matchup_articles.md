@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| BYU Cougars | +18.0 (-114) | BetRivers | 51.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Georgia Bulldogs | -17.5 (+100) | FanDuel | 48.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| BYU Cougars | +17.5 (-113) | BetRivers | 51.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Georgia Bulldogs | -17.5 (-104) | FanDuel | 48.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The BYU Cougars visit the Georgia Bulldogs at the home venue. We make **Georgia -17.5**, compared with a market line of -17.5.
+The BYU Cougars visit the Georgia Bulldogs at the home venue. We make **BYU +17.5**, compared with a market line of +17.5.
 
-The best number we found is Georgia -17.5 at +100. We see a -1.3% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is BYU +17.5 at -113. We see a -1.6% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -25,40 +25,40 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <thead>
 <tr>
 <th>Stat</th>
-<th>Georgia</th>
 <th>BYU</th>
+<th>Georgia</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="btb-stat-name">Offensive Pass EPA Rank</td>
-<td class="btb-better">#15</td>
 <td>#46</td>
+<td class="btb-better">#15</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
-<td>#23</td>
 <td class="btb-better">#22</td>
+<td>#23</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>
-<td class="btb-better">#15</td>
 <td>#40</td>
+<td class="btb-better">#15</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Rush EPA Rank</td>
-<td class="btb-better">#12</td>
 <td>#76</td>
+<td class="btb-better">#12</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Eckel Rate Rank</td>
-<td class="btb-better">#16</td>
 <td>#122</td>
+<td class="btb-better">#16</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Eckel Rate Rank</td>
-<td class="btb-better">#7</td>
 <td>#32</td>
+<td class="btb-better">#7</td>
 </tr>
 </tbody>
 </table>
@@ -83,14 +83,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Iowa Hawkeyes | +9.5 (-108) | BetMGM | 57.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Iowa Hawkeyes | +9.5 (-105) | BetMGM | 57.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 | Notre Dame Fighting Irish | -8.5 (-110) | BetRivers | 43.8% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Iowa Hawkeyes visit the Notre Dame Fighting Irish at the home venue. We make **Iowa +6.5**, compared with a market line of +9.5.
 
-The best number we found is Iowa +9.5 at -108. We give Iowa a 57.8% chance to cover, which creates an 5.8% edge for us. That clears our 3% threshold, so Iowa is a bet.
+The best number we found is Iowa +9.5 at -105. We give Iowa a 57.8% chance to cover, which creates an 6.5% edge for us. That clears our 3% threshold, so Iowa is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -160,7 +160,7 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Miami Hurricanes | -1.5 (-105) | Fanatics | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Miami Hurricanes | -1.5 (-105) | theScore Bet | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 | Utah Utes | +1.5 (-110) | BetMGM | 50.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
@@ -238,13 +238,13 @@ Want this same view for every matchup? Members get our projected line, cover pro
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
 | Texas Longhorns | -3.5 (+100) | theScore Bet | 44.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Wake Forest Demon Deacons | +3.5 (-115) | FanDuel | 55.2% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
+| Wake Forest Demon Deacons | +3.5 (-114) | FanDuel | 55.2% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
 
 ## Our Take
 
 The Texas Longhorns visit the Wake Forest Demon Deacons at the home venue. We make **Wake Forest +1.5**, compared with a market line of +3.
 
-The best number we found is Wake Forest +3.5 at -115. We see a 1.7% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Wake Forest +3.5 at -114. We see a 2.0% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

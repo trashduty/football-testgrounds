@@ -1,6 +1,6 @@
 Our model is 0 points away from the market on BYU-Georgia.
 
-We make Georgia -17.5. The market is -17.5.
+We make BYU +17.5. The market is +17.5.
 
 We see some disagreement, but the available price does not clear our threshold, so we are passing.
 

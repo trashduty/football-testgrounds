@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Iowa Hawkeyes | +9.5 (-108) | BetMGM | 57.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
+| Iowa Hawkeyes | +9.5 (-105) | BetMGM | 57.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
 | Notre Dame Fighting Irish | -8.5 (-110) | BetRivers | 43.8% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
 The Iowa Hawkeyes visit the Notre Dame Fighting Irish at the home venue. We make **Iowa +6.5**, compared with a market line of +9.5.
 
-The best number we found is Iowa +9.5 at -108. We give Iowa a 57.8% chance to cover, which creates an 5.8% edge for us. That clears our 3% threshold, so Iowa is a bet.
+The best number we found is Iowa +9.5 at -105. We give Iowa a 57.8% chance to cover, which creates an 6.5% edge for us. That clears our 3% threshold, so Iowa is a bet.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
