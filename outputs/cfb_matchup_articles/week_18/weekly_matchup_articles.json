@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T13:07:50.367150+00:00",
+  "generated_at_utc": "2026-12-24T13:07:31.972381+00:00",
   "season": 2027,
   "week": 18,
   "articles": [
@@ -75,10 +75,10 @@
       "model_prediction": 6.5,
       "market_line": 9.5,
       "best_line": 9.5,
-      "best_price": "-105",
-      "best_book": "BetMGM",
+      "best_price": "-108",
+      "best_book": "DraftKings",
       "cover_probability": 0.57755759,
-      "edge": 0.06536246804878043,
+      "edge": 0.05832682076923068,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -177,10 +177,10 @@
       "model_prediction": 1.5,
       "market_line": 3.0,
       "best_line": 3.5,
-      "best_price": "-114",
+      "best_price": "-115",
       "best_book": "FanDuel",
       "cover_probability": 0.55221421,
-      "edge": 0.019503929626168315,
+      "edge": 0.01733048906976753,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
