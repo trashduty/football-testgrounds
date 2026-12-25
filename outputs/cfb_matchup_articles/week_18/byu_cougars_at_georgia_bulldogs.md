@@ -6,14 +6,14 @@
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| BYU Cougars | +17.5 (-113) | BetRivers | 51.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Georgia Bulldogs | -17.5 (-105) | DraftKings | 48.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| BYU Cougars | +17.5 (-115) | DraftKings | 52.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Georgia Bulldogs | -17.5 (-105) | DraftKings | 47.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The BYU Cougars visit the Georgia Bulldogs at the home venue. We make **BYU +17.5**, compared with a market line of +17.5.
+The BYU Cougars visit the Georgia Bulldogs at the home venue. We make **BYU +17**, compared with a market line of +17.
 
-The best number we found is BYU +17.5 at -113. We see a -1.6% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is BYU +17.5 at -115. We see a -1.1% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

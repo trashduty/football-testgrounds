@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T13:07:31.972381+00:00",
+  "generated_at_utc": "2026-12-25T13:06:56.084958+00:00",
   "season": 2027,
   "week": 18,
   "articles": [
@@ -21,13 +21,13 @@
       "bet_short": "BYU",
       "opp_name": "Georgia Bulldogs",
       "opp_short": "Georgia",
-      "model_prediction": 17.5,
-      "market_line": 17.5,
+      "model_prediction": 17.0,
+      "market_line": 17.0,
       "best_line": 17.5,
-      "best_price": "-113",
-      "best_book": "BetRivers",
-      "cover_probability": 0.51405545,
-      "edge": -0.016460981924882656,
+      "best_price": "-115",
+      "best_book": "DraftKings",
+      "cover_probability": 0.52426547,
+      "edge": -0.010618250930232498,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -49,7 +49,7 @@
         "x_caption": "byu_cougars_at_georgia_bulldogs_x_caption.txt",
         "seo_file": "byu_cougars_at_georgia_bulldogs_seo.txt",
         "seo_title": "BYU vs Georgia Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes BYU +17.5 vs a market line of +17.5. See the best available spread, 51.4% cover probability, matchup stats, and our full BYU-Georgia analysis."
+        "seo_description": "Our model makes BYU +17 vs a market line of +17. See the best available spread, 52.4% cover probability, matchup stats, and our full BYU-Georgia analysis."
       },
       "html_path": "byu_cougars_at_georgia_bulldogs.html",
       "source_audit_path": "byu_cougars_at_georgia_bulldogs.sources.json"
@@ -72,13 +72,13 @@
       "bet_short": "Iowa",
       "opp_name": "Notre Dame Fighting Irish",
       "opp_short": "Notre Dame",
-      "model_prediction": 6.5,
-      "market_line": 9.5,
+      "model_prediction": 7.0,
+      "market_line": 10.0,
       "best_line": 9.5,
-      "best_price": "-108",
-      "best_book": "DraftKings",
-      "cover_probability": 0.57755759,
-      "edge": 0.05832682076923068,
+      "best_price": "100",
+      "best_book": "FanDuel",
+      "cover_probability": 0.56767621,
+      "edge": 0.06767621000000001,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -100,7 +100,7 @@
         "x_caption": "iowa_hawkeyes_at_notre_dame_fighting_irish_x_caption.txt",
         "seo_file": "iowa_hawkeyes_at_notre_dame_fighting_irish_seo.txt",
         "seo_title": "Iowa vs Notre Dame Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Iowa +6.5 vs a market line of +9.5. See the best available spread, 57.8% cover probability, matchup stats, and our full Iowa-Notre Dame analysis."
+        "seo_description": "Our model makes Iowa +7 vs a market line of +10. See the best available spread, 56.8% cover probability, matchup stats, and our full Iowa-Notre Dame analysis."
       },
       "html_path": "iowa_hawkeyes_at_notre_dame_fighting_irish.html",
       "source_audit_path": "iowa_hawkeyes_at_notre_dame_fighting_irish.sources.json"
