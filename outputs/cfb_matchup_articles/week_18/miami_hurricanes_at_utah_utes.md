@@ -7,7 +7,7 @@
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
 | Miami Hurricanes | -1.5 (-105) | theScore Bet | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Utah Utes | +1.5 (-110) | BetMGM | 50.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Utah Utes | +1.5 (-110) | Caesars | 50.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 

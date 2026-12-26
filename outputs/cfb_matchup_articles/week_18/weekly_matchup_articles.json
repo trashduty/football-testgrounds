@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T13:06:56.084958+00:00",
+  "generated_at_utc": "2026-12-26T13:06:10.869336+00:00",
   "season": 2027,
   "week": 18,
   "articles": [
@@ -127,7 +127,7 @@
       "market_line": 1.5,
       "best_line": 1.5,
       "best_price": "-110",
-      "best_book": "BetMGM",
+      "best_book": "Caesars",
       "cover_probability": 0.50609688,
       "edge": -0.017712643809523865,
       "has_bet": false,
@@ -174,13 +174,13 @@
       "bet_short": "Wake Forest",
       "opp_name": "Texas Longhorns",
       "opp_short": "Texas",
-      "model_prediction": 1.5,
-      "market_line": 3.0,
+      "model_prediction": 2.0,
+      "market_line": 3.5,
       "best_line": 3.5,
       "best_price": "-115",
-      "best_book": "FanDuel",
-      "cover_probability": 0.55221421,
-      "edge": 0.01733048906976753,
+      "best_book": "BetRivers",
+      "cover_probability": 0.54370434,
+      "edge": 0.008820619069767499,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -202,7 +202,7 @@
         "x_caption": "texas_longhorns_at_wake_forest_demon_deacons_x_caption.txt",
         "seo_file": "texas_longhorns_at_wake_forest_demon_deacons_seo.txt",
         "seo_title": "Texas vs Wake Forest Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Wake Forest +1.5 vs a market line of +3. See the best available spread, 55.2% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
+        "seo_description": "Our model makes Wake Forest +2 vs a market line of +3.5. See the best available spread, 54.4% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
       },
       "html_path": "texas_longhorns_at_wake_forest_demon_deacons.html",
       "source_audit_path": "texas_longhorns_at_wake_forest_demon_deacons.sources.json"
