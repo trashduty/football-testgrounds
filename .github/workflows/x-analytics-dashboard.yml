@@ -3,9 +3,6 @@ on:
   schedule:
     - cron: '0 15 * * *' # 8 AM America/Phoenix year-round
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/x-analytics-dashboard.yml']
 permissions:
   contents: write
 concurrency:
@@ -13,7 +10,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.event_name != 'push' || github.event.head_commit.message == 'Run initial capped BTB X analytics refresh'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
