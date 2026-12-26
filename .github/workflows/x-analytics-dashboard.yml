@@ -1,0 +1,44 @@
+name: BTB X analytics dashboard
+on:
+  schedule:
+    - cron: '0 15 * * *' # 8 AM America/Phoenix year-round
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: btb-x-analytics-dashboard
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            x_growth
+            docs/x-analytics
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Collect public post metrics (100 read cap)
+        id: collect
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python -m x_growth.dashboard --max-posts 100
+      - name: Publish refreshed data, including partial results
+        if: always() && steps.collect.outcome != 'skipped'
+        shell: bash
+        run: |
+          python -m json.tool docs/x-analytics/data.json > /dev/null
+          git add docs/x-analytics/data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh BTB X analytics data"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
