@@ -33,7 +33,7 @@ let data,posts=[],filtered=[],page=0,chartMode="rolling",points=[],anchor,loadSo
 const pageSize=15;
 function parse(data){
  if(data.schema!==1||!Array.isArray(data.columns)||!Array.isArray(data.posts))throw Error("Unrecognized dataset.");
- return data.posts.map(r=>Object.fromEntries(data.columns.map((k,i)=>[k,r[i]]))).filter(p=>p.id&&p.created);
+ return data.posts.map(r=>Object.fromEntries(data.columns.map((k,i)=>[k,r[i]]))).filter(p=>p.id&&p.created).map(p=>{const t=BTBTopics.classify(p);return {...p,topic:t.key,topic_method:t.method}});
 }
 async function load(){
  const relative="data.json";
@@ -56,11 +56,11 @@ function snapshot(p){
  const snap=p.snapshots?.[mode];if(!snap)return null;
  return {...p,...Object.fromEntries(data.snapshot_columns.map((k,i)=>[k,snap[i]]))};
 }
-function matches(p,range){
+function matches(p,range,ignoreTopic=false){
  const k=$("kind").value, f=$("format").value, d=pd(p.created);
- return d>=range[0]&&d<=range[1]&&(k==="all"||(k==="roots"&&p.kind!=="reply")||p.kind===k)&&(f==="all"||p.format===f);
+ return d>=range[0]&&d<=range[1]&&(k==="all"||(k==="roots"&&p.kind!=="reply")||p.kind===k)&&(f==="all"||p.format===f)&&(ignoreTopic||$("topic").value==="all"||p.topic===$("topic").value);
 }
-function select(range){return posts.filter(p=>matches(p,range)).map(snapshot).filter(Boolean).sort((a,b)=>a.created.localeCompare(b.created))}
+function select(range,ignoreTopic=false){return posts.filter(p=>matches(p,range,ignoreTopic)).map(snapshot).filter(Boolean).sort((a,b)=>a.created.localeCompare(b.created))}
 function delta(current,previous){if(!valid(current)||!valid(previous)||previous===0)return "";let x=(current/previous-1)*100;return '<span class="'+(x>=0?"positive":"negative")+'">'+(x>=0?"+":"")+n(x,1)+'% vs prior period</span>'}
 function renderKPIs(rows,range){
  const s=stat(rows);let prior=null;
@@ -96,6 +96,27 @@ function renderTrend(rows){
  points=chartPoints(rows);$("trend-note").textContent=chartMode==="rolling"?"Average and median of the trailing 30 measured posts (first 29 use available posts).":"Average and median by publication month. Partial months are included.";
  const p=points.at(-1);$("trend-summary").textContent=p?"Latest point: "+p.x+" · "+n(p.mean)+" average · "+n(p.median)+" median · "+p.count+" measured posts":"No data for this view.";drawChart();
 }
+function renderTopics(rows){
+ const selected=$("topic").value;
+ const count=rows.length, noText=rows.filter(r=>r.topic==="missing").length, unclear=rows.filter(r=>r.topic==="unclear").length, assigned=count-noText-unclear;
+ const review=rows.filter(r=>r.topic_method==="Reviewed").length;
+ const coverage=count?100*assigned/count:0;
+ $("topic-coverage").innerHTML='<div><strong>'+n(assigned)+' / '+n(count)+'</strong> posts assigned a topic</div><div class="progress" aria-hidden="true"><i style="width:'+coverage+'%"></i></div><span>'+n(review)+' reviewed · '+n(unclear)+' unclear · '+n(noText)+' without text</span>';
+ const measure=$("topic-sort").value, groupsByTopic=groups(rows,r=>r.topic);
+ const topics=[...groupsByTopic].map(([k,r])=>({k,...stat(r),count:vals(r).length,top:r.filter(p=>valid(p.impression_count)).sort((a,b)=>b.impression_count-a.impression_count)[0]}));
+ const known=topics.filter(s=>s.k!=="missing"&&s.k!=="unclear"),unknown=topics.filter(s=>s.k==="missing"||s.k==="unclear");
+ const isSparse=s=>s.known<5;
+ known.sort((a,b)=>Number(isSparse(a))-Number(isSparse(b))||(b[measure]??-1)-(a[measure]??-1)||BTBTopics.order.indexOf(a.k)-BTBTopics.order.indexOf(b.k));
+ unknown.sort((a,b)=>BTBTopics.order.indexOf(a.k)-BTBTopics.order.indexOf(b.k));
+ const m=Math.max(1,...known.filter(s=>!isSparse(s)).map(s=>s.median??0));
+ const tableRows=[...known,...unknown];
+ $("topic-table").innerHTML=tableRows.length?'<table class="topic-table"><thead><tr><th>Primary topic</th><th class="num">Posts</th><th class="num">Median</th><th class="num">Average</th><th class="num">Total</th><th class="num">Interactions / 1k</th><th class="num">≥ 1K</th><th class="num">Top post</th></tr></thead><tbody>'+tableRows.map(s=>{
+  const un=s.k==="missing"||s.k==="unclear";
+  return '<tr class="'+(un?"unknown":"")+'"><td><button type="button" class="topic-btn '+(selected===s.k?"active":"")+'" data-topic="'+esc(s.k)+'" aria-pressed="'+(selected===s.k)+'">'+esc(BTBTopics.labels[s.k])+'</button>'+(isSparse(s)&&!un?'<span class="topic-sample"> · Small sample</span>':'')+'</td><td class="num">'+n(s.known)+(s.posts>s.known?' / '+n(s.posts):'')+'</td><td class="num"><strong>'+n(s.median)+'</strong>'+(!un&&!isSparse(s)?'<div class="mini-bar"><i style="width:'+((s.median??0)/m*100)+'%"></i></div>':'')+'</td><td class="num">'+n(s.mean)+'</td><td class="num">'+n(s.known?s.total:null)+'</td><td class="num">'+n(s.rate,2)+'</td><td class="num">'+percent(s.breakout)+'</td><td class="num">'+(s.top?'<a href="https://x.com/'+esc(data.handle)+'/status/'+esc(s.top.id)+'" target="_blank" rel="noopener">'+n(s.top.impression_count)+' ↗</a>':'—')+'</td></tr>';
+ }).join("")+'</tbody></table>':'<p class="empty">No data match these filters.</p>';
+ $("topic-table").querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{$("topic").value=selected===b.dataset.topic?"all":b.dataset.topic;render()}));
+ $("topic-note").textContent=(selected==="all"?"":"Comparison shows all topics under the other filters. Click the selected topic again to clear it. ")+"Text-based categories are approximate and do not inspect photos, videos, linked articles or quoted posts. Topics with fewer than five measured posts are marked as small samples and ranked below larger samples; unclear and missing-text posts remain visible separately. Coverage can be non-random; do not treat the categorized subset as representative of the full archive.";
+}
 function renderFormats(rows){
  let g=[...groups(rows,r=>r.format)].map(([k,r])=>({k,...stat(r)})).sort((a,b)=>(b.median??-1)-(a.median??-1));
  const max=Math.max(1,...g.map(s=>s.median??0));
@@ -122,10 +143,10 @@ function renderMonths(rows){
 function rankValue(p,k){if(k==="rate")return p.impression_count>=100?rate(p):null;if(k==="shares")return valid(p.retweet_count)&&valid(p.quote_count)?p.retweet_count+p.quote_count:null;if(k==="created")return Date.parse(p.created);return p[k]}
 function renderLeaderboard(){
  const q=$("search").value.toLowerCase().trim(),k=$("rank").value;
- const rows=filtered.filter(p=>!q||(p.id+" "+p.excerpt+" "+p.kind+" "+p.format).toLowerCase().includes(q)).filter(p=>valid(rankValue(p,k))).sort((a,b)=>rankValue(b,k)-rankValue(a,k)||b.created.localeCompare(a.created));
+ const rows=filtered.filter(p=>!q||(p.id+" "+p.excerpt+" "+p.kind+" "+p.format+" "+BTBTopics.labels[p.topic]).toLowerCase().includes(q)).filter(p=>valid(rankValue(p,k))).sort((a,b)=>rankValue(b,k)-rankValue(a,k)||b.created.localeCompare(a.created));
  const pages=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pages-1);
  const part=rows.slice(page*pageSize,(page+1)*pageSize);
- $("leaderboard").innerHTML=part.length?'<table><thead><tr><th>Rank</th><th>Post</th><th>Type / format</th><th class="num">Impressions</th><th class="num">Likes</th><th class="num">Replies</th><th class="num">Reposts</th><th class="num">Quotes</th><th class="num">Bookmarks</th><th class="num">Int. rate</th><th>Observed at</th></tr></thead><tbody>'+part.map((p,i)=>'<tr><td>'+n(page*pageSize+i+1)+'</td><td class="post-desc"><a href="https://x.com/'+esc(data.handle)+'/status/'+esc(p.id)+'" target="_blank" rel="noopener">'+esc(p.excerpt||"View post on X ↗")+'</a><small>'+esc(pd(p.created))+' · '+esc(p.id)+'</small></td><td><span class="pill">'+esc(p.kind)+'</span><br>'+esc(LABEL[p.format]||p.format)+'</td><td class="num"><strong>'+n(p.impression_count)+'</strong></td><td class="num">'+n(p.like_count)+'</td><td class="num">'+n(p.reply_count)+'</td><td class="num">'+n(p.retweet_count)+'</td><td class="num">'+n(p.quote_count)+'</td><td class="num">'+n(p.bookmark_count)+'</td><td class="num">'+percent(rate(p),2)+'</td><td>'+esc(pd(p.observed))+'<br><small>'+n(age(p)/24,1)+'d old</small></td></tr>').join("")+'</tbody></table>':'<p class="empty">No posts match the selected ranking and search.</p>';
+ $("leaderboard").innerHTML=part.length?'<table><thead><tr><th>Rank</th><th>Post</th><th>Type / format / topic</th><th class="num">Impressions</th><th class="num">Likes</th><th class="num">Replies</th><th class="num">Reposts</th><th class="num">Quotes</th><th class="num">Bookmarks</th><th class="num">Int. rate</th><th>Observed at</th></tr></thead><tbody>'+part.map((p,i)=>'<tr><td>'+n(page*pageSize+i+1)+'</td><td class="post-desc"><a href="https://x.com/'+esc(data.handle)+'/status/'+esc(p.id)+'" target="_blank" rel="noopener">'+esc(p.excerpt||"View post on X ↗")+'</a><small>'+esc(pd(p.created))+' · '+esc(p.id)+'</small></td><td><span class="pill">'+esc(p.kind)+'</span><br>'+esc(LABEL[p.format]||p.format)+'<span class="topic-tag">'+esc(BTBTopics.labels[p.topic])+'</span></td><td class="num"><strong>'+n(p.impression_count)+'</strong></td><td class="num">'+n(p.like_count)+'</td><td class="num">'+n(p.reply_count)+'</td><td class="num">'+n(p.retweet_count)+'</td><td class="num">'+n(p.quote_count)+'</td><td class="num">'+n(p.bookmark_count)+'</td><td class="num">'+percent(rate(p),2)+'</td><td>'+esc(pd(p.observed))+'<br><small>'+n(age(p)/24,1)+'d old</small></td></tr>').join("")+'</tbody></table>':'<p class="empty">No posts match the selected ranking and search.</p>';
  $("page-label").textContent=rows.length?(page*pageSize+1)+"–"+Math.min((page+1)*pageSize,rows.length)+" of "+n(rows.length)+" posts":"0 posts";
  $("prev").disabled=page===0;$("next").disabled=page>=pages-1;
 }
@@ -135,26 +156,28 @@ function render(){
  const label=$("period").value==="all"?"All captured history":range.join(" to ");
  $("selection").textContent=label+" · "+n(filtered.length)+" eligible posts · Arizona time";
  const mode=$("snapshot").value;$("snapshot-note").textContent=mode==="latest"?"Latest recorded metrics; older posts can have longer exposure.":mode==="mature"?"Only posts measured at age ≥ 7 days.":$("snapshot").selectedOptions[0].text+" after publication; missing observations excluded.";
- renderKPIs(filtered,range);renderTrend(filtered);renderFormats(filtered);renderEngagement(filtered);renderHeat(filtered);renderLeaderboard();renderMonths(filtered);
+ renderKPIs(filtered,range);renderTrend(filtered);renderTopics(select(range,true));renderFormats(filtered);renderEngagement(filtered);renderHeat(filtered);renderLeaderboard();renderMonths(filtered);
 }
 function setup(){
  anchor=new Date(data.last_run.at);$("start").value=pd(new Date(data.seed.start));$("end").value=pd(anchor);
  [...new Set(posts.map(p=>p.format))].sort().forEach(f=>{$("format").add(new Option(LABEL[f]||f,f))});
+ BTBTopics.order.forEach(k=>$("topic").add(new Option(BTBTopics.labels[k],k)));
  const run=data.last_run,ageDays=(Date.now()-Date.parse(run.at))/86400000,partial=run.status.includes("Partial")||run.status.includes("incomplete")||run.status.includes("cap")||run.status.includes("warnings");
  $("status").className="status "+(partial||ageDays>2?"warn":"");
  $("status").innerHTML='<span class="status-dot"></span><span>'+esc(run.status)+' · '+esc(new Date(run.at).toLocaleString("en-US",{timeZone,dateStyle:"medium",timeStyle:"short"}))+' AZ</span>';
  $("baseline").textContent=n(data.seed.posts)+" authored posts imported from "+pd(data.seed.start)+" to "+pd(data.seed.end)+". Baseline originals + quotes: "+n(data.seed.original_quote.mean_impressions)+" average, "+n(data.seed.original_quote.median_impressions)+" median.";
- $("coverage").textContent="Discovery queried through "+new Date(data.coverage_through).toLocaleString("en-US",{timeZone,dateStyle:"medium",timeStyle:"short"})+" AZ. Latest run: "+n(run.new)+" new, "+n(run.refreshed)+" refreshed, "+n(run.read_count)+" API post reads. Source: "+loadSource+".";
+ $("coverage").textContent="Discovery queried through "+new Date(data.coverage_through).toLocaleString("en-US",{timeZone,dateStyle:"medium",timeStyle:"short"})+" AZ. Latest run: "+n(run.new)+" new, "+n(run.refreshed)+" refreshed, "+n(run.read_count)+" API post reads."+(valid(run.topic_backfill_reads)?" Historical topic backfill: "+n(run.topic_backfilled)+" text snippets from "+n(run.topic_backfill_reads)+" reads.":"")+" Source: "+loadSource+".";
  $("warnings").textContent=run.warnings?.length?"Latest API warnings: "+run.warnings.join("; "):"No warnings recorded in the latest update.";
  if(partial||ageDays>2||loadSource==="Pages copy"&&location.hostname.endsWith("github.io")){$("error").hidden=false;$("error").textContent=partial?"The latest run was partial or returned warnings. Check the coverage date; previously collected data is retained.":ageDays>2?"This dataset has not been refreshed in more than two days. Check the GitHub Actions workflow.":"Showing the Pages copy because the latest branch data could not be loaded."}
- ["period","kind","format","snapshot","start","end"].forEach(id=>$(id).addEventListener("change",render));
+ ["period","kind","format","topic","snapshot","start","end"].forEach(id=>$(id).addEventListener("change",render));
+ $("topic-sort").onchange=()=>renderTopics(select(dateRange(),true));
  $("rolling").onclick=()=>{chartMode="rolling";$("rolling").classList.add("active");$("monthly").classList.remove("active");renderTrend(filtered)};
  $("monthly").onclick=()=>{chartMode="monthly";$("monthly").classList.add("active");$("rolling").classList.remove("active");renderTrend(filtered)};
  $("rank").onchange=$("search").oninput=()=>{page=0;renderLeaderboard()};
  $("prev").onclick=()=>{page--;renderLeaderboard()};$("next").onclick=()=>{page++;renderLeaderboard()};
- $("reset").onclick=()=>{$("period").value="90";$("kind").value="roots";$("format").value="all";$("snapshot").value="latest";$("search").value="";$("rank").value="impression_count";render()};
+ $("reset").onclick=()=>{$("period").value="90";$("kind").value="roots";$("format").value="all";$("topic").value="all";$("topic-sort").value="median";$("snapshot").value="latest";$("search").value="";$("rank").value="impression_count";render()};
  $("download").onclick=()=>{
- const keys=["id","created","kind","format","observed",...METRICS,"video_view_count","excerpt"];
+ const keys=["id","created","kind","format","observed",...METRICS,"video_view_count","excerpt","topic","topic_method"];
  const cell=v=>'"'+String(v??"").replace(/"/g,'""').replace(/^(?=[=+@-])/,"'")+'"';
  const csv=[keys.join(","),...filtered.map(p=>keys.map(k=>cell(p[k])).join(","))].join("\r\n");
  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="btb-x-analytics.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

@@ -59,4 +59,33 @@ class Tests(unittest.TestCase):
         self.assertEqual(p["snapshots"]["24h"][1],50)
         self.assertEqual(p["snapshots"]["72h"][1],200)
         self.assertEqual(d["last_run"]["read_count"],1)
+    def test_optional_topic_backfill(self):
+        d=collect(base(),Client({"data":[fake_post(1,1)],"meta":{}}),100,NOW)
+        p=decode(d)["1"]
+        p["excerpt"]=""
+        # This is an older post with a mature observation, not due for a milestone.
+        p["created"]=iso(NOW-timedelta(days=60))
+        p["observed"]=iso(NOW-timedelta(days=1))
+        d["posts"]=[encode(p)]
+        t=NOW+timedelta(days=1)
+        original=copy.deepcopy(p)
+        d=collect(d,Client({"data":[],"meta":{}},{"data":[fake_post(1,1,900)]}),100,t,backfill_topics=True)
+        after=decode(d)["1"]
+        self.assertEqual(after["excerpt"],"A test post")
+        self.assertEqual(after["impression_count"],original["impression_count"])
+        self.assertEqual(after["observed"],original["observed"])
+        self.assertEqual(d["last_run"]["topic_backfill_reads"],1)
+        self.assertEqual(d["last_run"]["topic_backfilled"],1)
+        self.assertEqual(d["last_run"]["read_count"],1)
+    def test_backfill_inactive(self):
+        d=collect(base(),Client({"data":[fake_post(1,1)],"meta":{}}),100,NOW)
+        p=decode(d)["1"]
+        p["excerpt"]=""
+        p["created"]=iso(NOW-timedelta(days=60))
+        p["observed"]=iso(NOW-timedelta(days=1))
+        d["posts"]=[encode(p)]
+        c=Client({"data":[],"meta":{}})
+        d=collect(d,c,100,NOW+timedelta(days=1))
+        self.assertEqual(len(c.calls),1)
+        self.assertEqual(d["last_run"]["topic_backfill_reads"],0)
 if __name__=="__main__":unittest.main()

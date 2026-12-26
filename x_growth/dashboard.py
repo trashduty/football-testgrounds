@@ -105,6 +105,9 @@ class APIClient:
         except URLError:
             raise RuntimeError(f"X API network error ({path})") from None
 
+def excerpt(post):
+    return " ".join((post.get("text") or "").split())[:500]
+
 def upsert(post, media, posts, now):
     if not post.get("id") or not post.get("created_at"):
         return 0, 0
@@ -113,12 +116,13 @@ def upsert(post, media, posts, now):
     pid = r["post_id"]
     old = posts.get(pid)
     if old and r["impression_count"] is None:
-        # Do not overwrite a valid prior metric with an unavailable new response.
+        # Preserve prior metrics but retain newly available text for topic classification.
+        if excerpt(post): old["excerpt"] = excerpt(post)
         return 0, 0
     p = dict(id=pid, created=r["created_at_utc"], kind=r["kind"], format=r["format"],
              observed=iso(now), **{k:r[k] for k in METRICS},
              video_view_count=r["video_view_count"],
-             excerpt=" ".join((post.get("text") or "").split())[:220],
+             excerpt=excerpt(post),
              snapshots=dict(old.get("snapshots") or {}) if old else {})
     if old:
         if not p["excerpt"]: p["excerpt"] = old.get("excerpt", "")
@@ -149,10 +153,10 @@ def due(p, now):
     return (age >= 168 and age < 720 and observed_age(p) < 168) or (
         720 <= age < 840 and observed_age(p) < 720)
 
-def collect(data, client, limit, now):
+def collect(data, client, limit, now, backfill_topics=False):
     if not 10 <= limit <= 100: raise ValueError("Post-read cap must be 10–100.")
     posts = decode(data)
-    used = new = refreshed = 0
+    used = new = refreshed = topic_backfill_reads = topic_backfilled = 0
     warnings = []
     fresh = set()
     status = "Updated"
@@ -196,11 +200,42 @@ def collect(data, client, limit, now):
             if not ids: break
             # Count requested IDs conservatively even if an ID is deleted/unavailable.
             used+=len(ids)
+            fresh.update(ids)
             payload=client.get("tweets", {"ids":",".join(ids)})
             rows,media,errs=unpack(payload); warnings+=errs
             for p in rows:
                 n,r=upsert(p,media,posts,now); new+=n; refreshed+=r
             if not rows and errs: raise RuntimeError("X lookup returned errors without post data")
+        # Optional text-only history hydration after all new and due metric reads.
+        # Retain historical metrics and observation dates: text retrieval is not
+        # a new age-matched measurement. Prioritize recent original/quote posts.
+        if backfill_topics and data.get("pending") is None and limit > used:
+            unavailable = set(data.get("topic_backfill_unavailable", []))
+            missing = [p for p in posts.values() if not p.get("excerpt") and p["id"] not in unavailable and p["id"] not in fresh]
+            missing.sort(key=lambda p:(p["kind"] != "reply",p["created"],p["id"]),reverse=True)
+            ids = [p["id"] for p in missing[:limit-used]]
+            if ids:
+                used += len(ids)
+                topic_backfill_reads += len(ids)
+                payload = client.get("tweets", {"ids":",".join(ids)})
+                rows, _, errs = unpack(payload)
+                warnings += errs
+                # The API accepted the request but may omit deleted/unavailable IDs.
+                # Record those IDs so this optional backfill doesn't repeatedly bill
+                # for them. HTTP/network failures are caught separately and retried.
+                returned = set()
+                for p in rows:
+                    pid = p.get("id")
+                    if pid not in ids: continue
+                    returned.add(pid)
+                    text = excerpt(p)
+                    if text:
+                        posts[pid]["excerpt"] = text
+                        topic_backfilled += 1
+                    else: unavailable.add(pid)
+                # Missing IDs in partial responses need not consume budget every day.
+                unavailable.update(set(ids)-returned)
+                data["topic_backfill_unavailable"] = sorted(unavailable)
     except (RuntimeError, ValueError, KeyError, TypeError) as exc:
         warnings.append(str(exc) if isinstance(exc, RuntimeError) else f"Invalid API response ({type(exc).__name__})")
         status="Partial update; previous data preserved"
@@ -211,7 +246,8 @@ def collect(data, client, limit, now):
     if warnings and status=="Updated": status="Updated with API warnings"
     data["last_run"]={"at":iso(now),"status":status,"read_count":used,"new":new,
                       "refreshed":refreshed,"warnings":list(dict.fromkeys(warnings)),
-                      "read_cap":limit}
+                      "read_cap":limit,"topic_backfill_reads":topic_backfill_reads,
+                      "topic_backfilled":topic_backfilled}
     data["posts"]=[encode(p) for p in sorted(posts.values(), key=lambda p:(p["created"],p["id"]))]
     return data
 
@@ -220,16 +256,17 @@ def main():
     p.add_argument("--data",type=Path,default=ROOT/"data.json")
     p.add_argument("--seed",type=Path)
     p.add_argument("--max-posts",type=int,default=100)
+    p.add_argument("--backfill-topics",action="store_true",help="Use spare read budget to hydrate historical text")
     args=p.parse_args()
     if args.seed:
         seed(args.seed,args.data); return
     token=os.environ.get("X_BEARER_TOKEN")
     if not token: sys.exit("X_BEARER_TOKEN is missing; no data changed.")
     data=json.loads(args.data.read_text(encoding="utf-8"))
-    collect(data,APIClient(token),args.max_posts,datetime.now(timezone.utc).replace(microsecond=0))
+    collect(data,APIClient(token),args.max_posts,datetime.now(timezone.utc).replace(microsecond=0),backfill_topics=args.backfill_topics)
     save(data,args.data)
     run=data["last_run"]
-    summary=f"{run['status']}: {run['new']} new, {run['refreshed']} refreshed, {run['read_count']} / {run['read_cap']} post reads. Total unique: {len(data['posts'])}."
+    summary=f"{run['status']}: {run['new']} new, {run['refreshed']} refreshed, {run['read_count']} / {run['read_cap']} post reads. Total unique: {len(data['posts'])}. Historical topic text: {run['topic_backfilled']} / {run['topic_backfill_reads']} reads."
     print(summary)
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: f.write("## BTB X analytics\n\n"+summary+"\n")

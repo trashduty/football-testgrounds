@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>BTB Analytics | X Performance</title>
-<link rel="stylesheet" href="style.css?v=1">
-<script defer src="app.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="topics.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <div class="shell">
@@ -24,6 +25,7 @@
       <div class="control"><label for="period">Published during</label><select id="period"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 180 days</option><option value="365">Last year</option><option value="all">All history</option><option value="custom">Custom dates</option></select></div>
       <div class="control"><label for="kind">Post type</label><select id="kind"><option value="roots" selected>Original + quote posts</option><option value="all">All authored posts</option><option value="original">Original posts</option><option value="quote">Quote posts</option><option value="reply">Replies</option></select></div>
       <div class="control"><label for="format">Content format</label><select id="format"><option value="all">All formats</option></select></div>
+      <div class="control"><label for="topic">Content topic</label><select id="topic"><option value="all">All topics</option></select></div>
       <div class="control"><label for="snapshot">Metric snapshot</label><select id="snapshot"><option value="latest" selected>Latest available</option><option value="mature">Latest, observed age ≥ 7 days</option><option value="24h">24–48 hours</option><option value="72h">72–96 hours</option><option value="7d">7–8 days</option><option value="30d">30–31 days</option></select></div>
       <div class="dates" id="dates" hidden><div class="control"><label for="start">From</label><input id="start" type="date"></div><div class="control"><label for="end">Through</label><input id="end" type="date"></div></div>
       <div class="filter-actions"><button id="reset" class="secondary">Reset</button><button id="download" class="primary">Download CSV</button></div>
@@ -35,6 +37,12 @@
       <div class="chart-legend"><span><i class="line-key green"></i>Average</span><span><i class="line-key blue"></i>Median</span></div>
       <canvas id="chart" height="300" role="img" aria-label="Running average and median impressions chart"></canvas>
       <div id="trend-summary" class="chart-foot"></div>
+    </section>
+    <section class="panel topic-panel" id="topic-analysis">
+      <div class="section-head"><div><h2>Content topic performance</h2><p>Compare editorial angles, not just media formats. Click a topic to filter the full dashboard.</p></div><div class="control topic-sort"><label for="topic-sort">Sort by</label><select id="topic-sort"><option value="median">Median impressions</option><option value="mean">Average impressions</option><option value="count">Measured posts</option><option value="total">Total impressions</option><option value="rate">Interactions / 1,000</option><option value="breakout">1,000+ rate</option></select></div></div>
+      <div id="topic-coverage" class="topic-coverage"></div>
+      <div id="topic-table" class="table-wrap"></div>
+      <p id="topic-note" class="footnote"></p>
     </section>
     <div class="two-col">
       <section class="panel"><div class="section-head"><div><h2>Content formats</h2><p>Median reach shows typical performance; average captures breakout potential.</p></div></div><div id="formats" class="table-wrap"></div></section>
@@ -48,7 +56,7 @@
       <div class="pagination"><button id="prev" class="secondary">Previous</button><span id="page-label"></span><button id="next" class="secondary">Next</button></div>
     </section>
     <section class="panel"><div class="section-head"><div><h2>Monthly detail</h2><p>Publication month, count, cumulative impressions and engagement.</p></div></div><div id="months" class="table-wrap"></div></section>
-    <section class="method panel"><h2>Data & methodology</h2><div class="method-grid"><div><h3>Historical baseline</h3><p id="baseline">Loading…</p><p>Historical posts may lack text snippets. Historical API hydration warnings mean archive coverage cannot be guaranteed.</p></div><div><h3>Refresh & coverage</h3><p id="coverage">Loading…</p><p>Daily collection discovers new posts, then captures eligible age windows with a maximum of 100 post reads per run. Missing anniversary snapshots are never estimated.</p></div><div><h3>Interpretation</h3><p>Public cumulative impressions are not unique viewers or necessarily organic-only. Latest readings are taken at different ages; fixed age windows enable fairer comparisons. Timing and format comparisons are observational, not causal.</p><p id="warnings"></p></div></div></section>
+    <section class="method panel"><h2>Data & methodology</h2><div class="method-grid"><div><h3>Historical baseline</h3><p id="baseline">Loading…</p><p>Historical posts may lack text snippets. Topic labels use the collected post text and reviewed overrides, not media contents or linked articles. Historical API hydration warnings mean archive coverage cannot be guaranteed.</p></div><div><h3>Refresh & coverage</h3><p id="coverage">Loading…</p><p>Daily collection discovers new posts, then captures eligible age windows with a maximum of 100 post reads per run. Missing anniversary snapshots are never estimated.</p></div><div><h3>Interpretation</h3><p>Public cumulative impressions are not unique viewers or necessarily organic-only. Latest readings are taken at different ages; fixed age windows enable fairer comparisons. Timing and format comparisons are observational, not causal.</p><p id="warnings"></p></div></div></section>
   </main>
   <footer>BTB Analytics · X public metrics · Arizona time <a href="https://github.com/trashduty/football-testgrounds/actions/workflows/x-analytics-dashboard.yml" target="_blank" rel="noopener">Refresh workflow ↗</a></footer>
 </div>
