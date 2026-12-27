@@ -84,7 +84,7 @@ Want this same view for every matchup? Members get our projected line, cover pro
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
 | Iowa Hawkeyes | +9.5 (+100) | FanDuel | 56.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Notre Dame Fighting Irish | -9.5 (-112) | BetMGM | 43.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Notre Dame Fighting Irish | -10.0 (-105) | BetMGM | 40.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
@@ -160,14 +160,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Miami Hurricanes | -1.5 (-105) | theScore Bet | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Utah Utes | +1.5 (-110) | Caesars | 50.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Miami Hurricanes | -1.5 (+100) | theScore Bet | 49.1% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Utah Utes | +1.5 (-110) | FanDuel | 50.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
-The Miami Hurricanes visit the Utah Utes at the home venue. We make **Utah +1**, compared with a market line of +1.5.
+The Miami Hurricanes visit the Utah Utes at the home venue. We make **Miami -1**, compared with a market line of -1.
 
-The best number we found is Utah +1.5 at -110. We see a -1.8% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Miami -1.5 at +100. We see a -0.9% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 
@@ -179,40 +179,40 @@ Rather than treating any single metric as the answer, we use these numbers to se
 <thead>
 <tr>
 <th>Stat</th>
-<th>Utah</th>
 <th>Miami</th>
+<th>Utah</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="btb-stat-name">Offensive Pass EPA Rank</td>
-<td>#21</td>
 <td class="btb-better">#6</td>
+<td>#21</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Rush EPA Rank</td>
-<td class="btb-better">#7</td>
 <td>#31</td>
+<td class="btb-better">#7</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Pass EPA Rank</td>
-<td class="btb-better">#30</td>
 <td>#98</td>
+<td class="btb-better">#30</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Rush EPA Rank</td>
-<td>#67</td>
 <td class="btb-better">#49</td>
+<td>#67</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Offensive Eckel Rate Rank</td>
-<td class="btb-better">#14</td>
 <td>#38</td>
+<td class="btb-better">#14</td>
 </tr>
 <tr>
 <td class="btb-stat-name">Defensive Eckel Rate Rank</td>
-<td>#75</td>
 <td class="btb-better">#6</td>
+<td>#75</td>
 </tr>
 </tbody>
 </table>
@@ -237,14 +237,14 @@ Want this same view for every matchup? Members get our projected line, cover pro
 
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
-| Texas Longhorns | -3.5 (+100) | theScore Bet | 45.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
-| Wake Forest Demon Deacons | +3.5 (-115) | BetRivers | 54.4% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Texas Longhorns | -3.5 (+100) | Fanatics | 44.6% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Wake Forest Demon Deacons | +3.5 (-115) | BetRivers | 55.2% | <span class="btb-advice-pill btb-advice-lean">Lean – doesn&#x27;t meet our edge criteria to fully bet</span> |
 
 ## Our Take
 
-The Texas Longhorns visit the Wake Forest Demon Deacons at the home venue. We make **Wake Forest +2**, compared with a market line of +3.5.
+The Texas Longhorns visit the Wake Forest Demon Deacons at the home venue. We make **Wake Forest +1.5**, compared with a market line of +3.
 
-The best number we found is Wake Forest +3.5 at -115. We see a 0.9% edge there, but that does not clear our 3% threshold, so we are passing.
+The best number we found is Wake Forest +3.5 at -115. We see a 1.7% edge there, but that does not clear our 3% threshold, so we are passing.
 
 We are not trying to predict this game from one recent result. For us, the question is whether our overall expectation differs enough from the market price to create value.
 

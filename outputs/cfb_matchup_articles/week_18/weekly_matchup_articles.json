@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T13:06:10.869336+00:00",
+  "generated_at_utc": "2026-12-27T13:06:35.224456+00:00",
   "season": 2027,
   "week": 18,
   "articles": [
@@ -117,19 +117,19 @@
       "home_logo": "http://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
       "away_id": 2390,
       "home_id": 254,
-      "bet_id": 254,
-      "opp_id": 2390,
-      "bet_name": "Utah Utes",
-      "bet_short": "Utah",
-      "opp_name": "Miami Hurricanes",
-      "opp_short": "Miami",
-      "model_prediction": 1.0,
-      "market_line": 1.5,
-      "best_line": 1.5,
-      "best_price": "-110",
-      "best_book": "Caesars",
-      "cover_probability": 0.50609688,
-      "edge": -0.017712643809523865,
+      "bet_id": 2390,
+      "opp_id": 254,
+      "bet_name": "Miami Hurricanes",
+      "bet_short": "Miami",
+      "opp_name": "Utah Utes",
+      "opp_short": "Utah",
+      "model_prediction": -1.0,
+      "market_line": -1.0,
+      "best_line": -1.5,
+      "best_price": "100",
+      "best_book": "theScore Bet",
+      "cover_probability": 0.49103976,
+      "edge": -0.008960240000000008,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -151,7 +151,7 @@
         "x_caption": "miami_hurricanes_at_utah_utes_x_caption.txt",
         "seo_file": "miami_hurricanes_at_utah_utes_seo.txt",
         "seo_title": "Miami vs Utah Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Utah +1 vs a market line of +1.5. See the best available spread, 50.6% cover probability, matchup stats, and our full Miami-Utah analysis."
+        "seo_description": "Our model makes Miami -1 vs a market line of -1. See the best available spread, 49.1% cover probability, matchup stats, and our full Miami-Utah analysis."
       },
       "html_path": "miami_hurricanes_at_utah_utes.html",
       "source_audit_path": "miami_hurricanes_at_utah_utes.sources.json"
@@ -174,13 +174,13 @@
       "bet_short": "Wake Forest",
       "opp_name": "Texas Longhorns",
       "opp_short": "Texas",
-      "model_prediction": 2.0,
-      "market_line": 3.5,
+      "model_prediction": 1.5,
+      "market_line": 3.0,
       "best_line": 3.5,
       "best_price": "-115",
       "best_book": "BetRivers",
-      "cover_probability": 0.54370434,
-      "edge": 0.008820619069767499,
+      "cover_probability": 0.55221421,
+      "edge": 0.01733048906976753,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -202,7 +202,7 @@
         "x_caption": "texas_longhorns_at_wake_forest_demon_deacons_x_caption.txt",
         "seo_file": "texas_longhorns_at_wake_forest_demon_deacons_seo.txt",
         "seo_title": "Texas vs Wake Forest Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Wake Forest +2 vs a market line of +3.5. See the best available spread, 54.4% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
+        "seo_description": "Our model makes Wake Forest +1.5 vs a market line of +3. See the best available spread, 55.2% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
       },
       "html_path": "texas_longhorns_at_wake_forest_demon_deacons.html",
       "source_audit_path": "texas_longhorns_at_wake_forest_demon_deacons.sources.json"

@@ -7,7 +7,7 @@
 | Team name | Best Spread/Odds | Best Book | Cover Probability | BTB Advice |
 |---|---|---|---|---|
 | Iowa Hawkeyes | +9.5 (+100) | FanDuel | 56.8% | <span class="btb-advice-pill btb-advice-bet">Bet</span> |
-| Notre Dame Fighting Irish | -9.5 (-112) | BetMGM | 43.0% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
+| Notre Dame Fighting Irish | -10.0 (-105) | BetMGM | 40.7% | <span class="btb-advice-pill btb-advice-no-bet">No Bet</span> |
 
 ## Our Take
 
