@@ -1,0 +1,79 @@
+name: BTB X audience insights
+on:
+  schedule:
+    - cron: '23 15 28 * *' # 8:23 AM Arizona, monthly on the 28th
+  workflow_dispatch:
+    inputs:
+      auth:
+        description: "Use existing OAuth1 credentials for owned-read eligibility; bearer may cost more"
+        type: choice
+        options: [oauth1, bearer]
+        default: oauth1
+      max_followers:
+        description: "Hard follower-read cap (maximum 2000)"
+        type: number
+        default: 2000
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/x-audience-insights.yml'
+permissions:
+  contents: write
+concurrency:
+  group: btb-x-audience-insights
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test classification and pagination
+        run: |
+          python -m unittest discover -s tests -p 'test_x_audience.py'
+          node tests/test_x_audience_ui.js
+      - name: Install HTTP client
+        run: python -m pip install requests requests-oauthlib
+      - name: Collect and save aggregate follower geography
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          AUTH_MODE: ${{ inputs.auth || 'oauth1' }}
+          READ_CAP: ${{ inputs.max_followers || 2000 }}
+        run: |
+          # A workflow-file push initializes the report once; later edits do not spend credits.
+          if [[ "$GITHUB_EVENT_NAME" == "push" && -f docs/x-analytics/audience.json ]]; then
+            echo "Existing audience snapshot; use manual dispatch to refresh."
+            exit 0
+          fi
+          # Prevent an automatic monthly run from re-reading the same month
+          # if a successful scan was already recorded (e.g. manual initialization).
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && -f docs/x-analytics/audience.json ]]; then
+            if python -c 'import json,datetime; h=json.load(open("docs/x-analytics/audience.json"))["history"]; assert h[-1]["at"][:7]==datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m")'; then
+              echo "Current month already scanned."
+              exit 0
+            fi
+          fi
+          python -m x_growth.audience --auth "$AUTH_MODE" --max-followers "$READ_CAP"
+      - name: Publish aggregate snapshot
+        run: |
+          if [[ ! -f docs/x-analytics/audience.json ]]; then exit 0; fi
+          python -m json.tool docs/x-analytics/audience.json >/dev/null
+          git add docs/x-analytics/audience.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh aggregate BTB X audience geography"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1

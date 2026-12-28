@@ -44,3 +44,24 @@ posts first, preserving all stored impression values and snapshot times. If the
 API returns no text for a requested historical ID, it records that ID as
 unavailable so the optional process will not repeatedly request it. HTTP/network
 failures preserve prior data and are retried on later runs.
+
+
+## Audience insights
+
+Open `docs/x-analytics/audience.html` via the dashboard navigation. The separate
+`x-audience-insights.yml` workflow runs monthly at 15:23 UTC on the 28th,
+with manual dispatch and a one-time initial workflow-file push. It defaults to
+existing OAuth1 user credentials (potential owned-read pricing) and a strict
+2,000-follower-read cap plus one account lookup. Manual dispatch can opt into
+bearer authentication or lower the cap. Standard follower reads can cost up to
+$20 per 2,000 reads; owned-read eligibility may lower that to $2, excluding the
+account lookup. Check the X developer console for actual charges.
+
+Only aggregate geography is committed in `audience.json`; no individual
+profile records, names, raw locations or IDs. Incomplete pagination is labeled
+as capped, not a representative sample. State-only locations in split time
+zones remain unknown unless a known city disambiguates. Location matching is
+conservative and not exhaustive. Metro groups below three are suppressed.
+The timing page reuses existing public post data, with 24–48-hour fixed-age
+snapshots as default, sample-size checks, and topic/format/day filters.
+It does not estimate missing first-hour metrics or engaged-follower geography.

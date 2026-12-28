@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>BTB Analytics | Audience Insights</title>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="audience.css?v=1">
+<script defer src="topics.js?v=2"></script><script defer src="audience.js?v=1"></script>
+</head><body><div class="shell">
+<header class="topbar"><a class="brand" href="https://www.btb-analytics.com/"><span class="mark" aria-hidden="true">B<span>✓</span></span><span>BTB <b>ANALYTICS</b></span></a><nav><a href="../">Football metrics</a><a href="https://x.com/btbanalytics1" target="_blank" rel="noopener">@btbanalytics1 ↗</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">ACCOUNT PERFORMANCE</div><h1>Audience insights</h1><p>Where your followers are based and when your posts typically reach people.</p></div><div class="status" id="geo-status" role="status"><span class="status-dot"></span><span>Loading audience data…</span></div></section>
+<nav class="dash-tabs" aria-label="X dashboard pages"><a href="index.html">Post performance</a><a class="active" aria-current="page" href="audience.html">Audience insights</a></nav>
+<div class="notice" id="geo-notice" hidden></div>
+<section id="geo-kpis" class="kpi-grid" aria-label="Audience summary"></section>
+<div class="two-col">
+<section class="panel"><div class="section-head"><div><h2>U.S. time zones</h2><p>Followers with an identifiable U.S. time zone vs all scanned U.S. followers.</p></div></div><div id="zones" class="table-wrap"></div><p class="footnote">Arizona is separated because it usually does not switch to daylight saving time. Eastern and Pacific are time zones, not literal coastline regions.</p></section>
+<section class="panel"><div class="section-head"><div><h2>Countries</h2><p>Includes unresolved locations to show coverage.</p></div></div><div id="countries" class="table-wrap"></div></section>
+</div>
+<div class="two-col">
+<section class="panel"><div class="section-head"><div><h2>Top U.S. states</h2><p>Location profile classifications, not GPS.</p></div></div><div class="table-wrap" id="states"></div></section>
+<section class="panel"><div class="section-head"><div><h2>Top U.S. metros</h2><p>Recognized major metropolitan areas only; groups under three omitted.</p></div></div><div class="table-wrap" id="metros"></div></section>
+</div>
+<section class="panel"><div class="section-head"><div><h2>Audience geography over time</h2><p>Monthly aggregate snapshots; incomplete scans are labeled.</p></div></div><div id="history" class="table-wrap"></div></section>
+<section class="panel">
+<div class="section-head"><div><h2>Morning posting planner</h2><p>Compare the same local morning window across U.S. time zones. The overlap score is based on identifiable follower locations; it does not measure actual activity.</p></div><div class="control"><label for="season">U.S. clocks</label><select id="season"><option value="standard">Standard time</option><option value="daylight">Daylight saving time</option></select></div></div>
+<div class="table-wrap" id="planner"></div><p class="footnote">Highlights 7–9:59 AM locally. Weight shares exclude unclassified and international followers. Alaska and Hawaii are included where identifiable.</p>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2>When to post: measured results</h2><p>Compare median reach by publication hour using existing post metrics. Fixed-age snapshots are preferred.</p></div></div>
+<div class="aud-filters">
+<div class="control"><label for="period">Published during</label><select id="period"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 180 days</option><option value="365">Last year</option><option value="all">All history</option></select></div>
+<div class="control"><label for="days">Days</label><select id="days"><option value="all">All days</option><option value="weekday">Weekdays</option><option value="weekend">Weekends</option></select></div>
+<div class="control"><label for="topic">Topic</label><select id="topic"><option value="all">All topics</option></select></div>
+<div class="control"><label for="format">Format</label><select id="format"><option value="all">All formats</option></select></div>
+<div class="control"><label for="snapshot">Observation age</label><select id="snapshot"><option value="24h" selected>24–48 hours</option><option value="72h">72–96 hours</option><option value="7d">7–8 days</option><option value="30d">30–31 days</option><option value="mature">Latest, age ≥ 7 days</option><option value="latest">Latest available</option></select></div>
+</div>
+<div id="timing-insight" class="aud-insight"></div><div class="table-wrap" id="timing"></div>
+<p id="timing-note" class="footnote"></p>
+</section>
+<section class="method panel"><h2>Data & methodology</h2><div class="method-grid">
+<div><h3>Geography coverage</h3><p>Profile locations are self-reported and may be stale. Recognizable cities, states and countries are categorized using conservative rules; unclear or split-zone state-only locations remain unresolved. Major-metro matching is not exhaustive.</p></div>
+<div><h3>Refresh and privacy</h3><p>Monthly scan, maximum 2,000 follower reads per run plus account lookup. Only aggregate counts are published. If the cap is reached the returned subset is not necessarily representative. No profile names, IDs, descriptions or raw locations are retained.</p></div>
+<div><h3>Interpretation</h3><p>Follower geography is separate from engaged-audience geography and paid BTB subscribers; the API data here does not identify either. Post timing is descriptive, not causal. First-hour metrics are unavailable in existing snapshots.</p></div>
+</div></section>
+</main><footer>BTB Analytics · Arizona time <a href="https://github.com/trashduty/football-testgrounds/actions/workflows/x-audience-insights.yml" target="_blank" rel="noopener">Audience refresh workflow ↗</a></footer>
+</div></body></html>
