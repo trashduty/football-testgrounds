@@ -2,9 +2,7 @@ name: Weekly TikTok SEO Report
 
 on:
   workflow_dispatch:
-  schedule:
-    # 8:00 AM Arizona time (America/Phoenix) every Monday.
-    - cron: "0 15 * * 1"
+  # Automatic weekly runs paused; manual dispatch remains available.
 
 permissions:
   contents: write
