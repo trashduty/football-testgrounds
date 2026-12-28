@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T13:06:35.224456+00:00",
+  "generated_at_utc": "2026-12-28T13:08:25.337569+00:00",
   "season": 2027,
   "week": 18,
   "articles": [
@@ -24,10 +24,10 @@
       "model_prediction": 17.0,
       "market_line": 17.0,
       "best_line": 17.5,
-      "best_price": "-115",
-      "best_book": "DraftKings",
+      "best_price": "-114",
+      "best_book": "FanDuel",
       "cover_probability": 0.52426547,
-      "edge": -0.010618250930232498,
+      "edge": -0.008444810373831713,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -75,10 +75,10 @@
       "model_prediction": 7.0,
       "market_line": 10.0,
       "best_line": 9.5,
-      "best_price": "100",
+      "best_price": "102",
       "best_book": "FanDuel",
       "cover_probability": 0.56767621,
-      "edge": 0.06767621000000001,
+      "edge": 0.07262670504950497,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -126,10 +126,10 @@
       "model_prediction": -1.0,
       "market_line": -1.0,
       "best_line": -1.5,
-      "best_price": "100",
-      "best_book": "theScore Bet",
+      "best_price": "102",
+      "best_book": "DraftKings",
       "cover_probability": 0.49103976,
-      "edge": -0.008960240000000008,
+      "edge": -0.004009744950495053,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -174,13 +174,13 @@
       "bet_short": "Wake Forest",
       "opp_name": "Texas Longhorns",
       "opp_short": "Texas",
-      "model_prediction": 1.5,
-      "market_line": 3.0,
+      "model_prediction": 2.0,
+      "market_line": 3.5,
       "best_line": 3.5,
       "best_price": "-115",
       "best_book": "BetRivers",
-      "cover_probability": 0.55221421,
-      "edge": 0.01733048906976753,
+      "cover_probability": 0.54370434,
+      "edge": 0.008820619069767499,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -202,7 +202,7 @@
         "x_caption": "texas_longhorns_at_wake_forest_demon_deacons_x_caption.txt",
         "seo_file": "texas_longhorns_at_wake_forest_demon_deacons_seo.txt",
         "seo_title": "Texas vs Wake Forest Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Wake Forest +1.5 vs a market line of +3. See the best available spread, 55.2% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
+        "seo_description": "Our model makes Wake Forest +2 vs a market line of +3.5. See the best available spread, 54.4% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
       },
       "html_path": "texas_longhorns_at_wake_forest_demon_deacons.html",
       "source_audit_path": "texas_longhorns_at_wake_forest_demon_deacons.sources.json"
