@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {normalize,summarize,windowed,segments,draw}=require("../docs/x-analytics/follower-growth.js");
+const snap=(date,followers)=>({date,followers,at:date+"T15:00:00Z"});
+const rows=normalize({schema:1,handle:"btbanalytics1",history:[snap("2027-01-04",1570),snap("2026-12-28",1553),snap("2027-01-03",1568)]});
+assert.equal(summarize(rows).week,17);
+assert.equal(summarize(rows).day,2);
+assert.equal(summarize(rows).month,null);
+assert.equal(summarize(rows.slice(0,1)).net,null);
+assert.equal(windowed(rows,"2").length,2);
+assert.equal(segments(rows).length,2);
+assert.match(draw(rows),/2026-12-28: 1,553 followers/);
+assert.match(draw(rows.slice(0,1)),/<circle /);
+assert.doesNotMatch(draw(rows.slice(0,1)),/NaN/);
+console.log("Follower history UI tests passed");

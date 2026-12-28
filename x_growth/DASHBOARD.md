@@ -64,3 +64,17 @@ zones remain unknown unless a known city disambiguates. Location matching is
 conservative and not exhaustive. Metro groups below three are suppressed.
 The timing page reuses existing public post data, with mature latest observations as default while fixed-age coverage builds; selectable 24–48-hour and other fixed-age snapshots, sample-size checks, and topic/format/day filters.
 It does not estimate missing first-hour metrics or engaged-follower geography.
+
+## Follower count history
+
+The Audience Insights page includes a chart of actual daily account totals,
+net change versus 1/7/30 exact calendar days before the latest observation,
+net growth since baseline, and a full-history CSV download. The existing daily
+8 AM Arizona workflow performs at most one separate account lookup (not a
+follower-list scan), skips days with an existing measured count, and preserves
+previous data during failed lookups. The initial baseline comes from the actual
+reported follower total in the monthly geography snapshot, not the number of
+profiles scanned. Missing comparison dates are not estimated or treated as zero.
+The history begins December 28, 2026; earlier follower counts are not known.
+At standard user-read pricing this costs approximately $0.01/day in addition
+to the existing post metrics budget; check actual X billing in the developer console.

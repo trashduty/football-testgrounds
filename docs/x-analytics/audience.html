@@ -3,12 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>BTB Analytics | Audience Insights</title>
 <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="audience.css?v=1">
-<script defer src="topics.js?v=2"></script><script defer src="audience.js?v=1"></script>
+<script defer src="topics.js?v=2"></script><script defer src="audience.js?v=1"></script><script defer src="follower-growth.js?v=1"></script>
 </head><body><div class="shell">
 <header class="topbar"><a class="brand" href="https://www.btb-analytics.com/"><span class="mark" aria-hidden="true">B<span>✓</span></span><span>BTB <b>ANALYTICS</b></span></a><nav><a href="../">Football metrics</a><a href="https://x.com/btbanalytics1" target="_blank" rel="noopener">@btbanalytics1 ↗</a></nav></header>
 <main>
 <section class="hero"><div><div class="eyebrow">ACCOUNT PERFORMANCE</div><h1>Audience insights</h1><p>Where your followers are based and when your posts typically reach people.</p></div><div class="status" id="geo-status" role="status"><span class="status-dot"></span><span>Loading audience data…</span></div></section>
 <nav class="dash-tabs" aria-label="X dashboard pages"><a href="index.html">Post performance</a><a class="active" aria-current="page" href="audience.html">Audience insights</a></nav>
+<section class="panel" id="follower-growth">
+<div class="section-head"><div><h2>Follower growth</h2><p>Daily account totals from X, independent of the monthly geography scan.</p></div><div class="control"><label for="follower-range">Chart range</label><select id="follower-range"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 180 days</option><option value="365">Last year</option><option value="all">All history</option></select></div></div>
+<div class="kpi-grid" id="follower-kpis" aria-label="Follower growth metrics"></div>
+<p class="footnote" id="follower-status" role="status">Loading measured follower totals…</p>
+<div class="table-wrap" id="follower-chart" style="margin-top:14px"></div>
+<p class="footnote" id="follower-note">Only measured daily snapshots are shown.</p>
+<div class="section-head" style="margin-top:20px"><div><h3>Recent daily counts</h3><p>Up to 30 latest observations in the selected chart range.</p></div><button class="secondary" id="follower-download">Download full CSV</button></div>
+<div class="table-wrap" id="follower-table"></div>
+<p class="footnote">Net changes include follows and unfollows combined; precise gross new follows and unfollows are not available. Missing comparison dates display a dash, not zero.</p>
+</section>
 <div class="notice" id="geo-notice" hidden></div>
 <section id="geo-kpis" class="kpi-grid" aria-label="Audience summary"></section>
 <div class="two-col">

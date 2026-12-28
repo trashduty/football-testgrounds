@@ -22,17 +22,27 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Record daily account follower count (one user read cap)
+        id: followers
+        continue-on-error: true
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python -m x_growth.follower_history
       - name: Collect public post metrics (100 read cap)
         id: collect
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: python -m x_growth.dashboard --max-posts 100
       - name: Publish refreshed data, including partial results
-        if: always() && steps.collect.outcome != 'skipped'
+        if: always() && (steps.collect.outcome != 'skipped' || steps.followers.outcome != 'skipped')
         shell: bash
         run: |
           python -m json.tool docs/x-analytics/data.json > /dev/null
           git add docs/x-analytics/data.json
+          if [[ -f docs/x-analytics/follower-history.json ]]; then
+            python -m json.tool docs/x-analytics/follower-history.json > /dev/null
+            git add docs/x-analytics/follower-history.json
+          fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

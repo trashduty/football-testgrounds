@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "handle": "btbanalytics1",
+  "timezone": "America/Phoenix",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "at": "2026-12-28T14:41:55+00:00",
+      "followers": 1553,
+      "source": "geography account lookup"
+    }
+  ]
+}
