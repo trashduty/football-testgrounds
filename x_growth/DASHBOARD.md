@@ -51,9 +51,9 @@ failures preserve prior data and are retried on later runs.
 Open `docs/x-analytics/audience.html` via the dashboard navigation. The separate
 `x-audience-insights.yml` workflow runs monthly at 15:23 UTC on the 28th,
 with manual dispatch and a one-time initial workflow-file push. It defaults to
-existing OAuth1 user credentials (potential owned-read pricing) and a strict
+the existing bearer token (explicit BTB handle lookup) and a strict
 2,000-follower-read cap plus one account lookup. Manual dispatch can opt into
-bearer authentication or lower the cap. Standard follower reads can cost up to
+OAuth1 authentication if the authenticated account matches BTB, or lower the cap. Standard follower reads can cost up to
 $20 per 2,000 reads; owned-read eligibility may lower that to $2, excluding the
 account lookup. Check the X developer console for actual charges.
 
@@ -62,6 +62,5 @@ profile records, names, raw locations or IDs. Incomplete pagination is labeled
 as capped, not a representative sample. State-only locations in split time
 zones remain unknown unless a known city disambiguates. Location matching is
 conservative and not exhaustive. Metro groups below three are suppressed.
-The timing page reuses existing public post data, with 24–48-hour fixed-age
-snapshots as default, sample-size checks, and topic/format/day filters.
+The timing page reuses existing public post data, with mature latest observations as default while fixed-age coverage builds; selectable 24–48-hour and other fixed-age snapshots, sample-size checks, and topic/format/day filters.
 It does not estimate missing first-hour metrics or engaged-follower geography.
