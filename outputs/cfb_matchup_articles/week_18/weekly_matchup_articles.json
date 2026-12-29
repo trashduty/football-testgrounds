@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T13:08:25.337569+00:00",
+  "generated_at_utc": "2026-12-29T13:07:07.489796+00:00",
   "season": 2027,
   "week": 18,
   "articles": [
@@ -21,13 +21,13 @@
       "bet_short": "BYU",
       "opp_name": "Georgia Bulldogs",
       "opp_short": "Georgia",
-      "model_prediction": 17.0,
-      "market_line": 17.0,
+      "model_prediction": 17.5,
+      "market_line": 17.5,
       "best_line": 17.5,
-      "best_price": "-114",
-      "best_book": "FanDuel",
-      "cover_probability": 0.52426547,
-      "edge": -0.008444810373831713,
+      "best_price": "-110",
+      "best_book": "BetMGM",
+      "cover_probability": 0.5171894,
+      "edge": -0.006620123809523815,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -49,7 +49,7 @@
         "x_caption": "byu_cougars_at_georgia_bulldogs_x_caption.txt",
         "seo_file": "byu_cougars_at_georgia_bulldogs_seo.txt",
         "seo_title": "BYU vs Georgia Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes BYU +17 vs a market line of +17. See the best available spread, 52.4% cover probability, matchup stats, and our full BYU-Georgia analysis."
+        "seo_description": "Our model makes BYU +17.5 vs a market line of +17.5. See the best available spread, 51.7% cover probability, matchup stats, and our full BYU-Georgia analysis."
       },
       "html_path": "byu_cougars_at_georgia_bulldogs.html",
       "source_audit_path": "byu_cougars_at_georgia_bulldogs.sources.json"
@@ -75,10 +75,10 @@
       "model_prediction": 7.0,
       "market_line": 10.0,
       "best_line": 9.5,
-      "best_price": "102",
+      "best_price": "106",
       "best_book": "FanDuel",
       "cover_probability": 0.56767621,
-      "edge": 0.07262670504950497,
+      "edge": 0.08223931679611651,
       "has_bet": true,
       "guide_enrichment": {
         "enabled": false,
@@ -125,11 +125,11 @@
       "opp_short": "Utah",
       "model_prediction": -1.0,
       "market_line": -1.0,
-      "best_line": -1.5,
-      "best_price": "102",
-      "best_book": "DraftKings",
-      "cover_probability": 0.49103976,
-      "edge": -0.004009744950495053,
+      "best_line": 1.5,
+      "best_price": "-115",
+      "best_book": "theScore Bet",
+      "cover_probability": 0.53493116,
+      "edge": 4.743906976745205e-05,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -151,7 +151,7 @@
         "x_caption": "miami_hurricanes_at_utah_utes_x_caption.txt",
         "seo_file": "miami_hurricanes_at_utah_utes_seo.txt",
         "seo_title": "Miami vs Utah Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Miami -1 vs a market line of -1. See the best available spread, 49.1% cover probability, matchup stats, and our full Miami-Utah analysis."
+        "seo_description": "Our model makes Miami -1 vs a market line of -1. See the best available spread, 53.5% cover probability, matchup stats, and our full Miami-Utah analysis."
       },
       "html_path": "miami_hurricanes_at_utah_utes.html",
       "source_audit_path": "miami_hurricanes_at_utah_utes.sources.json"
@@ -177,10 +177,10 @@
       "model_prediction": 2.0,
       "market_line": 3.5,
       "best_line": 3.5,
-      "best_price": "-115",
-      "best_book": "BetRivers",
-      "cover_probability": 0.54370434,
-      "edge": 0.008820619069767499,
+      "best_price": "-112",
+      "best_book": "BetMGM",
+      "cover_probability": 0.54567161,
+      "edge": 0.01736972320754715,
       "has_bet": false,
       "guide_enrichment": {
         "enabled": false,
@@ -202,7 +202,7 @@
         "x_caption": "texas_longhorns_at_wake_forest_demon_deacons_x_caption.txt",
         "seo_file": "texas_longhorns_at_wake_forest_demon_deacons_seo.txt",
         "seo_title": "Texas vs Wake Forest Prediction, Model Spread & Analysis",
-        "seo_description": "Our model makes Wake Forest +2 vs a market line of +3.5. See the best available spread, 54.4% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
+        "seo_description": "Our model makes Wake Forest +2 vs a market line of +3.5. See the best available spread, 54.6% cover probability, matchup stats, and our full Texas-Wake Forest analysis."
       },
       "html_path": "texas_longhorns_at_wake_forest_demon_deacons.html",
       "source_audit_path": "texas_longhorns_at_wake_forest_demon_deacons.sources.json"
