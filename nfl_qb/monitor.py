@@ -20,7 +20,7 @@ CAP = 200
 PAGE = 10
 UTC = dt.timezone.utc
 HIGH = {"confirmed_change", "starter_out", "confirmed_return", "benching", "resting"}
-MEDIUM = {"reported_change", "uncertain_starter", "unlikely_to_play"}
+MEDIUM = {"reported_change", "uncertain_starter", "unlikely_to_play", "manual_review", "manual_review_availability", "manual_review_starting", "manual_review_practice"}
 LOW = {"practice_update"}
 CATEGORIES = HIGH | MEDIUM | LOW
 TEAMS = set("ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS".split())
@@ -139,6 +139,72 @@ def classify(posts, master):
                          "priority":"HIGH" if cat in HIGH else "MEDIUM" if cat in MEDIUM else "LOW"})
     return accepted
 
+# Conservative fallback: surface candidates for human review, not confirmed starter facts.
+TEAM_NAMES = dict(zip(sorted(TEAMS), ["Cardinals","Falcons","Ravens","Bills","Panthers","Bears","Bengals","Browns","Cowboys","Broncos","Lions","Packers","Texans","Colts","Jaguars","Chiefs","Rams","Chargers","Raiders","Dolphins","Vikings","Patriots","Saints","Giants","Jets","Eagles","Steelers","Seahawks","49ers","Buccaneers","Titans","Commanders"]))
+ACTION = re.compile(r"\b(?:ruled out|rule[d]? him out|out for|won.t play|will not play|not expected to play|unlikely to play|will start|will be starting|to start|named (?:the )?starter|named starting|starting quarterback|starting qb|benched|benching|game.time decision|questionable|doubtful|inactive|first.team reps|first.team practice|cleared to play|return(?:s|ing)? to start|will rest|resting starters)\b",re.I)
+QB_CUE = re.compile(r"\b(?:qb|quarterback|starter|starting|benched|benching)\b",re.I)
+
+def fallback_classify(posts, master):
+    candidates = []
+    for p in posts:
+        content = p.get("text","")
+        match = ACTION.search(content)
+        if not match:
+            continue
+        named = [t for t,r in master.items() if re.search(r"\b"+re.escape(re.split(r"[.\s]+",r["Qbname"].strip())[-1])+r"\b",content,re.I)]
+        teams = [t for t,n in TEAM_NAMES.items() if re.search(r"\b"+re.escape(n)+r"\b",content,re.I)]
+        # A single model surname, or a single team and explicit QB context.
+        if len(named)==1 and (not teams or named[0] in teams):
+            team=named[0]
+        elif len(teams)==1 and QB_CUE.search(content):
+            team=teams[0]
+        else:
+            continue
+        row=master[team]
+        keyword=match.group(0).lower()
+        if re.search(r"ruled out|out for|won.t play|will not play|not expected|unlikely|inactive|doubtful|will rest|resting",keyword):
+            cat="manual_review_availability"
+        elif re.search(r"first.team",keyword):
+            cat="manual_review_practice"
+        elif re.search(r"start|bench|cleared",keyword):
+            cat="manual_review_starting"
+        else:
+            cat="manual_review"
+        candidates.append({"team":team,"category":cat,"player":row["Qbname"],
+            "replacement":"","summary":"AI unavailable. Keyword candidate for manual review (matched: "+match.group(0)+"). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
+            "post_id":p["id"],"published_at":p["created_at"],"source_type":p["source_type"]+" / rules fallback",
+            "url":"https://x.com/i/web/status/"+p["id"],"model_qb":row["Qbname"],
+            "season":row["Season"],"week":row["Week"],"priority":"MEDIUM"})
+    return candidates
+
+def classify_resilient(posts, master, state):
+    if not posts:
+        return []
+    if state.get("ai_retry_after","") > stamp(now()) or not os.getenv("OPENAI_API_KEY"):
+        state["classification_mode"]="rules fallback"
+        return fallback_classify(posts,master)
+    try:
+        events=classify(posts,master)
+        state["classification_mode"]="AI"
+        state.pop("ai_retry_after",None)
+        return events
+    except Exception as exc:
+        # Do not print response bodies or credentials. The provider error code
+        # is sufficient to distinguish a quota error from a temporary rate limit.
+        error=type(exc).__name__
+        if isinstance(exc,urllib.error.HTTPError):
+            error+=" HTTP "+str(exc.code)
+            try:
+                provider_code=json.loads(exc.read()).get("error",{}).get("code")
+                if isinstance(provider_code,str) and re.fullmatch(r"[a-zA-Z0-9_]{1,80}",provider_code):
+                    error+=" "+provider_code
+            except Exception:
+                pass
+        print("::warning::OpenAI classification unavailable ("+error+"); rules fallback active")
+        state["classification_mode"]="rules fallback"
+        state["ai_retry_after"]=stamp(now()+dt.timedelta(hours=1))
+        return fallback_classify(posts,master)
+
 def empty_state():
     return {"day":"","used":0,"next_group":0,"windows":{},"seen":[],"latest":{},"history":[],"pending":[]}
 
@@ -211,13 +277,28 @@ def send_pending(state, master):
     state["pending"] = []
     save(state,master,"Mark QB email delivered")
 
+def send_startup_test(state,master):
+    if state.get("email_test_delivered_at"):
+        return
+    mail=EmailMessage()
+    mail["Subject"]="[BTB NFL QB] Email channel test"
+    mail["From"]=os.environ["GMAIL_USERNAME"]
+    mail["To"]=os.environ.get("QB_EMAIL_TO") or "bullytheboard@gmail.com"
+    mail.set_content("This is a one-time NFL QB monitor email test, not a quarterback news alert. Receiving this message verifies email delivery. Live news checks use a 200-post UTC daily cap and run August through February.")
+    with smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=30) as smtp:
+        smtp.login(os.environ["GMAIL_USERNAME"],os.environ["GMAIL_APP_PASSWORD"])
+        smtp.send_message(mail)
+    state["email_test_delivered_at"]=stamp(now())
+    save(state,master,"Verify QB alert email channel")
+
 def run():
     master = read_master()
-    for secret in ("X_BEARER_TOKEN","OPENAI_API_KEY","GMAIL_USERNAME","GMAIL_APP_PASSWORD"):
+    for secret in ("X_BEARER_TOKEN","GMAIL_USERNAME","GMAIL_APP_PASSWORD"):
         if not os.environ.get(secret):
             raise RuntimeError("Missing required credential: "+secret)
     state = read_state()
     send_pending(state,master)
+    send_startup_test(state,master)
     t = now()
     # X bills on UTC days. Do not start paid requests in the last 5 minutes.
     if t.hour==23 and t.minute>=55:
@@ -277,8 +358,8 @@ def run():
             window.pop("token",None)
         completed[group]=window
     unique = {p["id"]:p for p in posts}
-    # If AI fails, retain cursors and reservations so nothing is silently lost.
-    events = classify(list(unique.values()),master)
+    # Fall back to explicitly labeled manual-review candidates if AI is unavailable.
+    events = classify_resilient(list(unique.values()),master,state)
     apply_events(state,events)
     state["seen"] = (state["seen"]+list(unique))[-10000:]
     state["windows"].update(completed)

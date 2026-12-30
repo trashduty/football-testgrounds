@@ -40,7 +40,7 @@ class MonitorTests(unittest.TestCase):
         import datetime as dt
         now.return_value=dt.datetime(2026,12,29,12,0,tzinfo=dt.timezone.utc)
         s=m.empty_state()
-        s.update({"day":"2026-12-29","used":190})
+        s.update({"day":"2026-12-29","used":190,"email_test_delivered_at":"2026-12-29T11:00:00Z"})
         read.return_value=s
         x_page.return_value=([],None)
         classify.return_value=[]
@@ -50,5 +50,21 @@ class MonitorTests(unittest.TestCase):
         s["used"]=200
         m.run()
         self.assertEqual(x_page.call_count,1)
+    @patch.dict("os.environ",{"OPENAI_API_KEY":"fake"})
+    @patch.object(m,"classify",side_effect=RuntimeError("AI unavailable"))
+    def test_fallback(self, classify):
+        post={"id":"456","text":"Joe Burrow is ruled out for the next game.","source_type":"reporter","created_at":"2026-12-29T12:00:00Z"}
+        s=m.empty_state()
+        events=m.classify_resilient([post],m.read_master(),s)
+        self.assertEqual(len(events),1)
+        self.assertEqual(events[0]["team"],"CIN")
+        self.assertEqual(events[0]["priority"],"MEDIUM")
+        self.assertIn("manual review",events[0]["summary"])
+        self.assertEqual(s["classification_mode"],"rules fallback")
+        m.classify_resilient([post],m.read_master(),s)
+        self.assertEqual(classify.call_count,1)
+    def test_fallback_ignores_unrelated(self):
+        post={"id":"123","text":"Joe Burrow threw for 300 yards yesterday.","source_type":"reporter","created_at":"2026-12-29T12:00:00Z"}
+        self.assertEqual(m.fallback_classify([post],m.read_master()),[])
 if __name__=="__main__":
     unittest.main()

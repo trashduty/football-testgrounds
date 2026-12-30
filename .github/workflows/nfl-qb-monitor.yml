@@ -1,7 +1,7 @@
 name: NFL QB Change Monitor
 on:
   push:
-    branches: [nfl-qb-monitor]
+    branches: [nfl-qb-monitor, nfl-qb-monitor-reliability]
     paths: ['nfl_qb/**', '.github/workflows/nfl-qb-monitor.yml']
   schedule:
     - cron: '3,13,23,33,43,53 * * 1,2,8-12 *'
@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s nfl_qb -p 'test_*.py' -v
@@ -37,12 +37,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           ref: nfl-qb-monitor-state
           path: .qb-state
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Seasonal gate (Arizona time)
