@@ -1,0 +1,59 @@
+name: NFL QB Change Monitor
+on:
+  push:
+    branches: [nfl-qb-monitor]
+    paths: ['nfl_qb/**', '.github/workflows/nfl-qb-monitor.yml']
+  schedule:
+    - cron: '3,13,23,33,43,53 * * 1,2,8-12 *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Tests only, or live poll (uses X credits)'
+        type: choice
+        default: test
+        options: [test, live]
+permissions:
+  contents: read
+concurrency:
+  group: nfl-qb-monitor
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s nfl_qb -p 'test_*.py' -v
+  monitor:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'live'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: nfl-qb-monitor-state
+          path: .qb-state
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Seasonal gate (Arizona time)
+        id: season
+        run: |
+          echo "active=$(python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; print(str(datetime.now(ZoneInfo("America/Phoenix")).month in (1,2,8,9,10,11,12)).lower())')" >> "$GITHUB_OUTPUT"
+      - name: Poll QB news and email alerts
+        if: steps.season.outputs.active == 'true'
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          QB_EMAIL_TO: ${{ vars.QB_EMAIL_TO }}
+          QB_STATE_DIR: .qb-state
+        run: python nfl_qb/monitor.py
