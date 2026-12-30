@@ -5,6 +5,8 @@ on:
     paths: ['nfl_qb/**', '.github/workflows/nfl-qb-monitor.yml']
   schedule:
     - cron: '3,13,23,33,43,53 * * 1,2,8-12 *'
+    # Finish the last Arizona calendar day of February (UTC March 1).
+    - cron: '3,13,23,33,43,53 0-6 1 3 *'
   workflow_dispatch:
     inputs:
       mode:
