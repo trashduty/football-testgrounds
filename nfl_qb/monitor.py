@@ -8,6 +8,7 @@ import re
 import smtplib
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from email.message import EmailMessage
@@ -82,7 +83,15 @@ def x_page(query, window):
     params = {"query": query, "max_results": PAGE, "tweet.fields": "created_at", "start_time": window["start"], "end_time": window["end"]}
     if window.get("token"):
         params["next_token"] = window["token"]
-    data = request_json("https://api.x.com/2/tweets/search/recent?" + urllib.parse.urlencode(params), os.environ["X_BEARER_TOKEN"])
+    url = "https://api.x.com/2/tweets/search/recent?"
+    try:
+        data = request_json(url + urllib.parse.urlencode(params), os.environ["X_BEARER_TOKEN"])
+    except urllib.error.HTTPError as exc:
+        if exc.code != 400:
+            raise
+        # A rejected 400 returns no posts. Support the newer field-name alias.
+        params["post.fields"] = params.pop("tweet.fields")
+        data = request_json(url + urllib.parse.urlencode(params), os.environ["X_BEARER_TOKEN"])
     if data.get("errors"):
         raise RuntimeError("X returned errors; cursor retained")
     rows = data.get("data", [])
