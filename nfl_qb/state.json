@@ -1,10 +1,10 @@
 {
-  "day": "",
-  "used": 0,
-  "next_group": 0,
-  "windows": {},
-  "seen": [],
-  "latest": {},
+  "day": "2026-12-30",
   "history": [],
-  "pending": []
+  "latest": {},
+  "next_group": 0,
+  "pending": [],
+  "seen": [],
+  "used": 70,
+  "windows": {}
 }
