@@ -20,7 +20,7 @@ CAP = 200
 PAGE = 10
 UTC = dt.timezone.utc
 HIGH = {"confirmed_change", "starter_out", "confirmed_return", "benching", "resting"}
-MEDIUM = {"reported_change", "uncertain_starter", "unlikely_to_play", "manual_review"}
+MEDIUM = {"reported_change", "uncertain_starter", "unlikely_to_play", "manual_review", "manual_review_availability", "manual_review_starting", "manual_review_practice"}
 LOW = {"practice_update"}
 CATEGORIES = HIGH | MEDIUM | LOW
 TEAMS = set("ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS".split())
@@ -161,7 +161,16 @@ def fallback_classify(posts, master):
         else:
             continue
         row=master[team]
-        candidates.append({"team":team,"category":"manual_review","player":row["Qbname"],
+        keyword=match.group(0).lower()
+        if re.search(r"ruled out|out for|won.t play|will not play|not expected|unlikely|inactive|doubtful|will rest|resting",keyword):
+            cat="manual_review_availability"
+        elif re.search(r"first.team",keyword):
+            cat="manual_review_practice"
+        elif re.search(r"start|bench|cleared",keyword):
+            cat="manual_review_starting"
+        else:
+            cat="manual_review"
+        candidates.append({"team":team,"category":cat,"player":row["Qbname"],
             "replacement":"","summary":"AI unavailable. Keyword candidate for manual review (matched: "+match.group(0)+"). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
             "post_id":p["id"],"published_at":p["created_at"],"source_type":p["source_type"]+" / rules fallback",
             "url":"https://x.com/i/web/status/"+p["id"],"model_qb":row["Qbname"],
