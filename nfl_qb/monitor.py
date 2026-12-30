@@ -53,17 +53,21 @@ def queries(master):
     sources = json.loads((ROOT / "sources.json").read_text())
     # National news is queried across QB terms, and team sources use their own assumed QB surname.
     terms = 'QB OR quarterback OR starter OR starting OR benched OR "ruled out" OR inactive OR "first-team" OR concussion OR "game-time decision"'
-    def build(handles, names):
+    def build(handles, names, include_general=True):
         author = "(" + " OR ".join("from:" + h for h in handles) + ")"
         surnames = sorted({re.split(r"[.\s]+", n.strip())[-1] for n in names})
         # X query syntax: quote names to safely handle punctuation.
-        words = terms + "".join(' OR "' + n.replace('"', '') + '"' for n in surnames)
+        name_terms = ['"' + n.replace('"', '') + '"' for n in surnames]
+        words = " OR ".join(([terms] if include_general else []) + name_terms)
         if len(author + " (" + words + ") -is:retweet lang:en") > 512:
             words = terms
         query = author + " (" + words + ") -is:retweet lang:en"
         assert len(query) <= 512
         return query
-    groups = [("national", "reporter", build(sources["national"], [r["Qbname"] for r in master.values()]))]
+    names = [r["Qbname"] for r in master.values()]
+    groups = [("national_general", "reporter", build(sources["national"], []))]
+    for i in range(0,len(names),16):
+        groups.append(("national_names_"+str(i//16), "reporter", build(sources["national"], names[i:i+16], False)))
     items = list(sources["teams"].items())
     for i in range(0, len(items), 8):
         group = items[i:i+8]
