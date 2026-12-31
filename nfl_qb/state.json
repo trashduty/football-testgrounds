@@ -38,23 +38,7 @@
     }
   },
   "next_group": 0,
-  "pending": [
-    {
-      "category": "manual_review_starting",
-      "model_qb": "J.Winston",
-      "player": "J.Winston",
-      "post_id": "2138606885741711614",
-      "priority": "MEDIUM",
-      "published_at": "2026-12-31T12:03:09.000Z",
-      "replacement": "",
-      "season": "2026",
-      "source_type": "reporter / rules fallback",
-      "summary": "AI unavailable. Keyword candidate for manual review (matched: starting QB). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
-      "team": "NYG",
-      "url": "https://x.com/i/web/status/2138606885741711614",
-      "week": "17"
-    }
-  ],
+  "pending": [],
   "seen": [
     "2138097238576713968",
     "2138264152267231344",
