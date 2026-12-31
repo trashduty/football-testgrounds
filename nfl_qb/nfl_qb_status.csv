@@ -22,7 +22,7 @@ MIA,K.McCord,2026,17,,unverified,,,,,,
 MIN,K.Cousins,2026,17,,unverified,,,,,,
 NE,T.DeVito,2026,17,,unverified,,,,,,
 NO,S.Rattler,2026,17,,unverified,,,,,,
-NYG,J.Winston,2026,17,,unverified,,,,,,
+NYG,J.Winston,2026,17,MEDIUM,manual_review_starting,J.Winston,,2026-12-31T12:03:09.000Z,reporter / rules fallback,https://x.com/i/web/status/2138606885741711614,"AI unavailable. Keyword candidate for manual review (matched: starting QB). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change."
 NYJ,C.Klubnik,2026,17,,unverified,,,,,,
 PHI,T.McKee,2026,17,,unverified,,,,,,
 PIT,D.Allar,2026,17,,unverified,,,,,,
