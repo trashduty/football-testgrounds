@@ -1,7 +1,7 @@
 {
   "ai_retry_after": "2026-12-31T23:21:20Z",
   "classification_mode": "rules fallback",
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "email_test_delivered_at": "2026-12-30T02:39:29Z",
   "history": [
     {
@@ -102,7 +102,7 @@
     "2138760635735515319",
     "2138773958707286082"
   ],
-  "used": 33,
+  "used": 70,
   "windows": {
     "national_general": {
       "done": true,
