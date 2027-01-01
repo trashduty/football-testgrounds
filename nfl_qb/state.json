@@ -1,5 +1,5 @@
 {
-  "ai_retry_after": "2027-01-01T07:22:28Z",
+  "ai_retry_after": "2027-01-01T13:32:51Z",
   "classification_mode": "rules fallback",
   "day": "2027-01-01",
   "email_test_delivered_at": "2026-12-30T02:39:29Z",
@@ -18,9 +18,39 @@
       "team": "NYG",
       "url": "https://x.com/i/web/status/2138606885741711614",
       "week": "17"
+    },
+    {
+      "category": "manual_review_availability",
+      "model_qb": "J.Burrow",
+      "player": "J.Burrow",
+      "post_id": "2138974208260784156",
+      "priority": "MEDIUM",
+      "published_at": "2027-01-01T12:22:46.000Z",
+      "replacement": "",
+      "season": "2026",
+      "source_type": "reporter / rules fallback",
+      "summary": "AI unavailable. Keyword candidate for manual review (matched: out for). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
+      "team": "CIN",
+      "url": "https://x.com/i/web/status/2138974208260784156",
+      "week": "17"
     }
   ],
   "latest": {
+    "CIN": {
+      "category": "manual_review_availability",
+      "model_qb": "J.Burrow",
+      "player": "J.Burrow",
+      "post_id": "2138974208260784156",
+      "priority": "MEDIUM",
+      "published_at": "2027-01-01T12:22:46.000Z",
+      "replacement": "",
+      "season": "2026",
+      "source_type": "reporter / rules fallback",
+      "summary": "AI unavailable. Keyword candidate for manual review (matched: out for). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
+      "team": "CIN",
+      "url": "https://x.com/i/web/status/2138974208260784156",
+      "week": "17"
+    },
     "NYG": {
       "category": "manual_review_starting",
       "model_qb": "J.Winston",
@@ -38,7 +68,23 @@
     }
   },
   "next_group": 0,
-  "pending": [],
+  "pending": [
+    {
+      "category": "manual_review_availability",
+      "model_qb": "J.Burrow",
+      "player": "J.Burrow",
+      "post_id": "2138974208260784156",
+      "priority": "MEDIUM",
+      "published_at": "2027-01-01T12:22:46.000Z",
+      "replacement": "",
+      "season": "2026",
+      "source_type": "reporter / rules fallback",
+      "summary": "AI unavailable. Keyword candidate for manual review (matched: out for). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
+      "team": "CIN",
+      "url": "https://x.com/i/web/status/2138974208260784156",
+      "week": "17"
+    }
+  ],
   "seen": [
     "2138097238576713968",
     "2138264152267231344",
@@ -110,51 +156,52 @@
     "2138857903750570236",
     "2138864123668738364",
     "2138877882504298913",
-    "2138883386257351104"
+    "2138883386257351104",
+    "2138974208260784156"
   ],
-  "used": 80,
+  "used": 11,
   "windows": {
     "national_general": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:48Z",
       "hash": "4b4cdff6939a37d03563b9e5a3f7168e0c6682d2c5cca42c4f47a4569fce0753",
-      "start": "2027-01-01T11:56:44Z"
+      "start": "2027-01-01T12:17:10Z"
     },
     "national_names_0": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:49Z",
       "hash": "2b1960d2fe5352b96a9404a5cb51b2c8196e34f196ef41f43c0a9cd6b6a31408",
-      "start": "2027-01-01T11:56:44Z"
+      "start": "2027-01-01T12:17:10Z"
     },
     "national_names_1": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:49Z",
       "hash": "1956d9264b1f5c4522f54562fbc33a82f0e4eb8effde6c5061b529330eed61a1",
-      "start": "2027-01-01T11:56:45Z"
+      "start": "2027-01-01T12:17:10Z"
     },
     "teams_0": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:49Z",
       "hash": "fee6bf8046ef5b311da7f21b4e485c950b754224bd15f892c8f0377990332a3f",
-      "start": "2027-01-01T11:56:45Z"
+      "start": "2027-01-01T12:17:10Z"
     },
     "teams_1": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:49Z",
       "hash": "4047084c99d82d06598c65dcf8f90e5629a13f556174423e1ef54bc0baf50ee9",
-      "start": "2027-01-01T11:56:45Z"
+      "start": "2027-01-01T12:17:10Z"
     },
     "teams_2": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:49Z",
       "hash": "71092ce32548da9b46643cfb8e01700570bcf3730d3abf3a274eb74af8645966",
-      "start": "2027-01-01T11:56:45Z"
+      "start": "2027-01-01T12:17:10Z"
     },
     "teams_3": {
       "done": true,
-      "end": "2027-01-01T12:17:10Z",
+      "end": "2027-01-01T12:31:49Z",
       "hash": "4d204dc1097a3fa6b47389bbb1580c0e8b1aa23c14cc2f5b7922f14ec29db18b",
-      "start": "2027-01-01T11:56:45Z"
+      "start": "2027-01-01T12:17:10Z"
     }
   }
 }

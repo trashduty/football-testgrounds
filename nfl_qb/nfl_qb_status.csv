@@ -5,7 +5,7 @@ BAL,J.Brissett,2026,17,,unverified,,,,,,
 BUF,J.Allen,2026,17,,unverified,,,,,,
 CAR,B.Young,2026,17,,unverified,,,,,,
 CHI,C.Williams,2026,17,,unverified,,,,,,
-CIN,J.Burrow,2026,17,,unverified,,,,,,
+CIN,J.Burrow,2026,17,MEDIUM,manual_review_availability,J.Burrow,,2027-01-01T12:22:46.000Z,reporter / rules fallback,https://x.com/i/web/status/2138974208260784156,"AI unavailable. Keyword candidate for manual review (matched: out for). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change."
 CLE,S.Sanders,2026,17,,unverified,,,,,,
 DAL,D.Prescott,2026,17,,unverified,,,,,,
 DEN,B.Nix,2026,17,,unverified,,,,,,
