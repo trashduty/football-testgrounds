@@ -68,23 +68,7 @@
     }
   },
   "next_group": 0,
-  "pending": [
-    {
-      "category": "manual_review_availability",
-      "model_qb": "J.Burrow",
-      "player": "J.Burrow",
-      "post_id": "2138974208260784156",
-      "priority": "MEDIUM",
-      "published_at": "2027-01-01T12:22:46.000Z",
-      "replacement": "",
-      "season": "2026",
-      "source_type": "reporter / rules fallback",
-      "summary": "AI unavailable. Keyword candidate for manual review (matched: out for). Model QB shown for comparison only; verify original report, timing and actual player. Not a confirmed starter change.",
-      "team": "CIN",
-      "url": "https://x.com/i/web/status/2138974208260784156",
-      "week": "17"
-    }
-  ],
+  "pending": [],
   "seen": [
     "2138097238576713968",
     "2138264152267231344",
