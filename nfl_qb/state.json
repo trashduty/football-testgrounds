@@ -1,6 +1,6 @@
 {
   "classification_mode": "AI",
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "email_test_delivered_at": "2026-12-30T02:39:29Z",
   "history": [
     {
@@ -167,7 +167,7 @@
     "2139122536491413969",
     "2139135077493661760"
   ],
-  "used": 38,
+  "used": 70,
   "windows": {
     "national_general": {
       "done": true,
